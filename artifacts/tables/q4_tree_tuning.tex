@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Decision tree: the best setting for each impurity criterion and the unpruned tree (no depth limit, one row per leaf, no penalty, no class weights), with the number of leaves after refitting on the whole training set. Cross-validation scores are mean $\pm$ sample standard deviation over five folds.}
+\label{tab:q4-tree}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}lrrrlrrr}
+\toprule
+Setting & Criterion & Depth & Min leaf & Penalty & Weights & Leaves & \shortstack{Training\\Macro-F1} & \shortstack{CV\\Macro-F1} \\
+\midrule
+Best with gini & gini & 6 & 1 & 0.001 & none & 22 & 0.760 & 0.742 $\pm$ 0.016 \\
+Best with entropy & entropy & 5 & 40 & 0 & none & 25 & 0.749 & 0.732 $\pm$ 0.007 \\
+Unpruned with gini & gini & unlimited & 1 & 0 & none & 712 & 1.000 & 0.672 $\pm$ 0.021 \\
+Unpruned with entropy & entropy & unlimited & 1 & 0 & none & 616 & 1.000 & 0.679 $\pm$ 0.015 \\
+\bottomrule
+\end{tabular}
+\end{table}

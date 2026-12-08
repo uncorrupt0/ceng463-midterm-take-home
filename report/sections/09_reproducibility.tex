@@ -1,0 +1,48 @@
+\subsection{Repository and versions}\label{sec:repository}
+The code, the notebooks with their outputs, the generated tables and figures, the frozen models and the sources of this report are in the repository \url{https://github.com/uncorrupt0/ceng463-midterm-take-home}, which is private and to which the instructor is given access. The repository was created for the submission from the final state of the work and does not carry the history of the development. What was frozen before the test set was opened is documented by the freeze record \texttt{artifacts/freeze.json} (\cref{sec:freeze}), whose digests the test notebook verifies. The development history, with the signed tags that mark the freeze and the submitted version, is kept by the author and can be shown on request. The submitted archive contains the same files as the repository. The package \texttt{ceng463} in \texttt{src} holds the code that the notebooks share, and \texttt{pytest} runs its tests, which cover the partitions, the guard on the test set, the isolation of fitted steps, the search spaces, the tree tools, the bootstrap, the corruption of the inputs, the selection utilities and the freeze record.
+
+\subsection{Environment and commands}\label{sec:commands}
+The study was run with Python 3.12 and the library versions of \cref{tab:environment}, which are pinned in \texttt{uv.lock} and exported to \texttt{requirements.txt}. The commands below reproduce the results from a fresh clone. The development notebooks take about 20 minutes on the hardware of \cref{tab:environment}, and the notebook of the test evaluation about 15 seconds.
+
+\begin{verbatim}
+git clone https://github.com/uncorrupt0/ceng463-midterm-take-home.git
+cd ceng463-midterm-take-home
+uv sync                                  # or: python3.12 -m venv .venv,
+                                         #     .venv/bin/pip install -r requirements.txt
+uv run pytest -q
+uv run python scripts/run_all.py         # notebooks 01 to 05
+uv run python scripts/run_all.py --final-test   # notebook 06, frozen files only
+cd report && tectonic -X compile main.tex
+\end{verbatim}
+
+The development notebooks regenerate every table, figure and fitted model except the frozen files. The evaluation on the test set reads only the files in \texttt{artifacts/frozen}, after verifying their SHA-256 digests against \texttt{artifacts/freeze.json}, so that rerunning the development notebooks cannot change the result of the test evaluation. A rerun of these commands from a fresh clone reproduced every table, figure value and macro of the test evaluation exactly. In the development notebooks only the timing columns, and the cost scores of the selection that are computed from them, differed, by a few thousandths in the weighted scores, and the selected model was the same. The frozen selection record keeps the timings of the execution that produced it.
+
+\subsection{Data}\label{sec:data-sources}
+The raw files are downloaded by the code on first use, from the UCI Machine Learning Repository (SUPPORT2, dataset 880, \url{https://archive.ics.uci.edu/static/public/880/data.csv}) and from the archive of the \emph{Journal of Statistics Education} (Ames Housing, \url{https://jse.amstat.org/v19n3/decock/AmesHousing.txt}). They were obtained in December 2026 and are checked against the following SHA-256 digests, so that a changed upstream file stops the analysis. They are not part of the archive, because the pages of the providers do not state redistribution terms. If a download is impossible, the two files can be placed in \texttt{data/raw} under the names listed in \texttt{data/raw/SHA256SUMS}, and the code uses them when their digests match.
+
+\begin{verbatim}
+9da794bbd5c3a6a816e677cc17535e58c122d9ef4cbefd404489330a9f9cd2de  support2.csv
+6cfe6cb525ba437de428653a1040e2aed7d696640bf75203786a6d7a0e67cfcc  AmesHousing.txt
+\end{verbatim}
+
+\subsection{Configuration and artifacts}\label{sec:configuration}
+Every setting of the study is a constant in \texttt{src/ceng463/config.py}: the seed \SeedN{}, the partition fractions $64/16/20$, the \FoldsN{} folds, the corruption severities and seeds, the number of bootstrap resamples, the criteria weights and the anchors of the utilities. The row indices of the partitions are stored in \texttt{data/splits}. \Cref{tab:notebooks} lists which notebook produces which results. Every number quoted in the text of this report is a LaTeX macro written by the notebooks into \texttt{artifacts/tables/results\_macros.tex}, so the text cannot differ from the tables.
+
+\begin{table}[t]
+\centering
+\caption{Notebooks of the study, the examination questions they answer and the report sections that use their results.}\label{tab:notebooks}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{5.6cm}p{2.4cm}p{3.4cm}@{}}
+\toprule
+Notebook & Question & Sections \\
+\midrule
+\texttt{01\_q1\_data\_and\_protocol} & 1 & \ref{sec:data}, \ref{sec:validation} \\
+\texttt{02\_q2\_classification} & 2 & \ref{sec:results}, \ref{sec:errors} \\
+\texttt{03\_q3\_regression} & 3 & \ref{sec:data}, \ref{sec:results}, \ref{sec:errors} \\
+\texttt{04\_q4\_trees\_and\_ensembles} & 4 & \ref{sec:results}, \ref{sec:errors} \\
+\texttt{05\_q5\_robustness\_and\_selection} & 5(a) to 5(d) & \ref{sec:results}, \ref{sec:errors}, \ref{sec:selection} \\
+\texttt{06\_q5e\_final\_test} & 5(e) and 3 & \ref{sec:selection} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Partition sizes with seed 42. SUPPORT2 is stratified on in-hospital death and Ames on deciles of the sale price.}
+\label{tab:split-sizes}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Partition & n & Share (\%) & Deaths & Deaths (\%) & Median price (USD) \\
+\midrule
+SUPPORT2 & Training & 5{,}827 & 64.0 & 1{,}510 & 25.91 & -- \\
+SUPPORT2 & Validation & 1{,}457 & 16.0 & 378 & 25.94 & -- \\
+SUPPORT2 & Test & 1{,}821 & 20.0 & 472 & 25.92 & -- \\
+Ames & Training & 1{,}875 & 64.0 & -- & -- & 160{,}000 \\
+Ames & Validation & 469 & 16.0 & -- & -- & 160{,}000 \\
+Ames & Test & 586 & 20.0 & -- & -- & 160{,}250 \\
+\bottomrule
+\end{tabular}
+\end{table}

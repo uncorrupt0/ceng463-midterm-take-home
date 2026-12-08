@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{The five test sales with the largest absolute error of the log-target Ridge model (actual minus predicted, USD), with the errors of Ridge and of the random forest for the same houses. Living area is in square feet and Qual. is the overall quality score.}
+\label{tab:q3-test-worst}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rrrrrrrll}
+\toprule
+Order & Actual & \shortstack[r]{Ridge\\resid.} & \shortstack[r]{Ridge, log\\resid.} & \shortstack[r]{Forest\\resid.} & \shortstack[r]{Living\\area} & Qual. & Neighborhood & \shortstack[l]{Sale\\condition} \\
+\midrule
+1499 & 160,000 & -596,748 & -1,418,692 & -233,342 & 5{,}642 & 10 & Edwards & Partial \\
+1783 & 147,000 & -146,483 & -136,361 & -168,976 & 1{,}795 & 8 & Somerst & Partial \\
+1641 & 392,000 & 116,400 & 113,016 & 161,585 & 1{,}419 & 8 & StoneBr & Partial \\
+783 & 143,000 & -121,177 & -97,791 & -62,373 & 1{,}473 & 5 & ClearCr & Partial \\
+1642 & 441,929 & 65,524 & 85,308 & 66,101 & 2{,}234 & 8 & StoneBr & Normal \\
+\bottomrule
+\end{tabular}
+\end{table}

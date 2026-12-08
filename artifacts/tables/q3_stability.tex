@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Lasso support stability: for each correlated pair, the number of the five cross-validation training folds in which only the first predictor, only the second, both or neither has a non-zero coefficient at the cross-validated penalty.}
+\label{tab:q3-stability}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Pair & First only & Second only & Both & Neither \\
+\midrule
+Garage Cars / Garage Area & 0 & 0 & 5 & 0 \\
+Year Built / Garage Yr Blt & 3 & 0 & 2 & 0 \\
+Gr Liv Area / TotRms AbvGrd & 1 & 0 & 4 & 0 \\
+Total Bsmt SF / 1st Flr SF & 5 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

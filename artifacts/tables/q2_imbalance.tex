@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Effect of three imbalance interventions on the validation set. Recall and precision refer to deaths; FPR is the false-positive rate among survivors. The threshold regime reuses the probabilities of the unweighted model, with the threshold chosen on out-of-fold training predictions, so its PR-AUC and Brier score equal those of the unweighted model. CV Macro-F1 is mean $\pm$ sample standard deviation over folds.}
+\label{tab:q2-imbalance}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}rrrrrrrr}
+\toprule
+Regime & CV Macro-F1 & Accuracy & Macro-F1 & Recall & Precision & FPR & PR-AUC & Brier \\
+\midrule
+Dummy (majority class) & 0.426 $\pm$ 0.000 & 0.741 & 0.425 & 0.000 & 0.000 & 0.000 & 0.259 & 0.259 \\
+Logistic, no class weight & 0.744 $\pm$ 0.018 & 0.817 & 0.736 & 0.508 & 0.703 & 0.075 & 0.703 & 0.126 \\
+Logistic, balanced class weight & 0.758 $\pm$ 0.012 & 0.771 & 0.733 & 0.762 & 0.541 & 0.226 & 0.702 & 0.152 \\
+Logistic, no weight, threshold 0.34 & -- & 0.798 & 0.749 & 0.693 & 0.594 & 0.166 & 0.703 & 0.126 \\
+Naive Bayes, fitted prior & 0.732 $\pm$ 0.011 & 0.772 & 0.726 & 0.698 & 0.548 & 0.202 & 0.660 & 0.187 \\
+Naive Bayes, equal prior & 0.716 $\pm$ 0.007 & 0.749 & 0.713 & 0.762 & 0.511 & 0.256 & 0.660 & 0.208 \\
+\bottomrule
+\end{tabular}
+\end{table}

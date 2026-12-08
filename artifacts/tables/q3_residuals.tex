@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{The eight validation sales with the largest absolute residual (actual minus predicted, USD) under Lasso, with the predictions and residuals of the best nonlinear model for the same houses. Living area is in square feet and Qual. is the overall quality score.}
+\label{tab:q3-residuals}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rrrrrrrrllr}
+\toprule
+Order & Actual & \shortstack[r]{Linear\\pred.} & \shortstack[r]{Linear\\resid.} & \shortstack[r]{Forest\\pred.} & \shortstack[r]{Forest\\resid.} & \shortstack[r]{Living\\area} & Qual. & Neighborhood & Built & \shortstack[l]{Sale\\condition} \\
+\midrule
+2333 & 556,581 & 396,548 & 160,033 & 439,331 & 117,250 & 2{,}868 & 9 & StoneBr & 2005 & Partial \\
+434 & 582,933 & 428,775 & 154,158 & 435,845 & 147,088 & 2{,}822 & 9 & NridgHt & 2008 & Partial \\
+427 & 253,293 & 365,178 & -111,885 & 388,251 & -134,958 & 2{,}042 & 8 & NridgHt & 2008 & Partial \\
+373 & 82,500 & 189,497 & -106,997 & 186,876 & -104,376 & 1{,}411 & 7 & NWAmes & 1977 & Family \\
+424 & 555,000 & 459,155 & 95,845 & 435,885 & 119,115 & 2{,}402 & 10 & NridgHt & 2008 & Normal \\
+1560 & 392,500 & 299,019 & 93,481 & 295,097 & 97,403 & 1{,}652 & 8 & Crawfor & 2008 & Partial \\
+1539 & 311,500 & 221,962 & 89,538 & 207,001 & 104,499 & 1{,}954 & 7 & Crawfor & 1939 & Normal \\
+1806 & 340,000 & 257,666 & 82,334 & 260,903 & 79,097 & 2{,}466 & 8 & Somerst & 2004 & Normal \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Noise control on a diagnostic copy of the data: an independent standard-normal column added to the predictors of the tuned forest. Permutation importances are decreases in Macro-F1 (mean $\pm$ sample standard deviation over 30 repeats).}
+\label{tab:q4-noise-control}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}rrr}
+\toprule
+Quantity & Noise column & Rank among 33 & \shortstack{Median of the\\32 real predictors} \\
+\midrule
+Built-in importance (share of total) & 0.030 & 10 & 0.023 \\
+Permutation importance, validation rows & 0.0019 $\pm$ 0.0029 & 15 & 0.0016 \\
+Permutation importance, training rows & 0.0075 $\pm$ 0.0006 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{One-at-a-time sensitivity: for each criterion, the weights between which the selected model changes when that weight is varied from 0.05 to 0.70 and the other weights are rescaled proportionally.}
+\label{tab:q5-crossover}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.0cm}}
+\toprule
+Criterion & Baseline weight & Weight where the winner changes & Winner after \\
+\midrule
+performance & 0.40 & 0.47 to 0.48 & Logistic regression (from Decision tree) \\
+robustness & 0.25 & 0.62 to 0.63 & Naive Bayes (from Decision tree) \\
+interpretability & 0.15 & 0.17 to 0.18 & Logistic regression (from Decision tree) \\
+cost & 0.10 & 0.08 to 0.09 & Decision tree (from Logistic regression) \\
+cost & 0.10 & 0.58 to 0.59 & Naive Bayes (from Decision tree) \\
+complexity & 0.10 & 0.06 to 0.07 & Decision tree (from Logistic regression) \\
+\bottomrule
+\end{tabular}
+\end{table}

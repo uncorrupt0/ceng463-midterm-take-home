@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Raw measures behind the utilities: validation Macro-F1, retention under noise, and single-thread fitting and prediction time of the finalized candidates.}
+\label{tab:q5-measures}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Validation Macro-F1 & Retention & Fit (s) & \shortstack{Predict\\(ms per 1,000 rows)} \\
+\midrule
+Logistic regression & 0.733 & 0.962 & 4.27 & 2.3 \\
+Naive Bayes & 0.726 & 0.978 & 0.02 & 3.4 \\
+Decision tree & 0.726 & 0.961 & 0.05 & 2.8 \\
+Random forest & 0.744 & 0.965 & 3.52 & 27.6 \\
+Gradient boosting & 0.747 & 0.959 & 3.33 & 5.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

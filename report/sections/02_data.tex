@@ -1,0 +1,101 @@
+\subsection{Data audit}\label{sec:audit}
+The audit describes the data and changes none of it. SUPPORT2 contains no duplicated rows and no repeated patient identifiers, so related rows cannot cross partitions through repeated patients. Missing predictor values are common: \SupportRowsMissingN{} of the \SupportN{} patients lack at least one of the \SupportPredictorsN{} predictors, and \SupportCellsMissingPct\% of all predictor cells are empty. \Cref{fig:missingness} shows the \ShownMissingN{} predictors with more than 0.4\% missing values, of which \HighMissingN{} exceed 30\%. The largest rates are \texttt{adlp} at \MissAdlpPct\%, \texttt{urine} at \MissUrinePct\%, \texttt{glucose} at \MissGlucosePct\% and \texttt{bun} at \MissBunPct\%. The missingness is not random with respect to the outcome: \texttt{adlp} is missing for \MissAdlpDiedPct\% of the patients who died in hospital and for \MissAdlpSurvivedPct\% of those who survived. Preprocessing therefore keeps missing-value indicators for the models that can use them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{q1_missingness.pdf}
+\caption{Missing values among the SUPPORT2 predictors with more than 0.4\% missing. Left: share of all patients. Right: share within each outcome group.}\label{fig:missingness}
+\end{figure}
+
+Recorded values were compared with broad physiological limits that were fixed before the data were inspected (\cref{tab:plausibility}). In total \PlausibleOutN{} recordings fall outside these limits. Exact zeros occur for mean blood pressure (\ZeroMeanbpN{} patients), heart rate (\ZeroHrtN{}) and respiratory rate (\ZeroRespN{}), which are implausible as routine measurements and may be coding conventions or recording errors. These values were left unchanged, because the data do not reveal which explanation applies, and the choice of scaler is tuned by cross-validation instead. Among the numeric predictors, \HeavyTailN{} are heavy-tailed by the skewness criterion. \Cref{tab:audit} lists every predictor with its missingness, quantiles and audit flags. The table also flags predictors that need caution. The variables \texttt{sps}, \texttt{scoma} and \texttt{aps} are composite or model-derived scores, \texttt{adlsc} is an imputed and calibrated index, \texttt{dzclass} is a coarsening of \texttt{dzgroup}, and \texttt{race}, \texttt{sex} and \texttt{income} are sensitive attributes. All of them are baseline information and were retained.
+
+\input{../artifacts/tables/q1_plausibility.tex}
+
+\subsection{Excluded variables}\label{sec:excluded}
+A model that predicts in-hospital death from baseline information cannot use quantities recorded after the prediction point. Following the documentation of the study, \ExcludedVariablesN{} columns were excluded: hospital charges and costs, which accumulate until discharge or death; the average intervention score; the do-not-resuscitate order and its timing, which can follow a deterioration; and the survival and prognosis estimates, which are predictions by a model or by physicians. The outcome columns \texttt{death}, \texttt{sfdm2}, \texttt{slos} and \texttt{d.time} and the identifier were removed as well. Of the \RawColumnsN{} columns of the file, \SupportPredictorsN{} remain as predictors. The rule is a fixed list of column names that depends on no statistic of the data, so applying it before the split leaks nothing. The same list is used in every experiment.
+
+\subsection{Ames Housing audit}\label{sec:ames-audit}
+The housing data were audited on the training partition, because several findings influence modelling choices (\cref{sec:partitions}). The file marks the absence of a feature with the label \texttt{NA}, for example no alley, no pool or no garage, in \AmesStructuralColumns{} columns. Read with default settings, pandas would convert this label to a missing value and thereby confuse structural absence with unrecorded data. The file was therefore read with default missing-value parsing disabled, and the label was mapped to an explicit \texttt{None} level before the split. The rule comes from the documentation of the data and uses no statistic of the data. The label marks an absent feature in the large majority of houses for \texttt{Pool QC} (\AmesPoolAbsentPct\%), \texttt{Misc Feature} (\AmesMiscAbsentPct\%) and \texttt{Alley} (\AmesAlleyAbsentPct\%). Genuinely empty cells occur in \AmesGenuineColumns{} columns, most often in \texttt{Lot Frontage} (\AmesLotFrontageN{} houses, \AmesLotFrontagePct\%) and \texttt{Garage Yr Blt} (\AmesGarageYearEmpty{} houses, \AmesGarageYearPct\%). All \AmesGarageYearEmpty{} empty \texttt{Garage Yr Blt} cells belong to houses without a garage, of which there are \AmesGarageNone{}, so these cells are structural as well. Median imputation with a missing-value indicator therefore keeps the information in them (\cref{tab:q3-audit,tab:q3-missing}).
+
+\input{../artifacts/tables/q3_audit.tex}
+
+\input{../artifacts/tables/q3_missing.tex}
+
+The sale price is right-skewed. Its skewness is \AmesTrainSkew{} and its excess kurtosis \AmesTrainKurtosis{} in the training partition, whereas the logarithm of the price has a skewness of only \AmesTrainLogSkew{} (\cref{fig:q3-target}). The mean price is \$\AmesTrainMeanPrice{}, the median \$\AmesTrainMedianPrice{} and the standard deviation \$\AmesTrainSDPrice{}. A squared-error criterion is therefore dominated by expensive houses, which motivates the comparison with a log-transformed response in \cref{sec:results-regression}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{q3_target.pdf}
+\caption{Training partition of the Ames data. Left: sale price in thousands of US dollars. Middle: logarithm of the sale price. Right: sale price against above-ground living area, with the houses above \AmesLargeArea{} square feet in orange.}\label{fig:q3-target}
+\end{figure}
+
+Highly correlated predictors are common. \AmesPairsN{} pairs of numeric predictors have an absolute correlation above \AmesCorrThreshold{}, the strongest at \PairOneR{} (\cref{tab:q3-correlated}). Correlation understates the problem, because several numeric predictors are exact or near-exact linear combinations of others. The above-ground living area is the sum of the first-floor, second-floor and low-quality finished areas, which gives \AmesVifInfinite{} predictors an infinite variance inflation factor, and the total basement area is the sum of three basement areas up to one imputed house. In all \AmesVifHigh{} numeric predictors exceed a variance inflation factor of \AmesVifThreshold{} (\cref{tab:q3-vif}). The standardised numeric matrix has rank \AmesMatrixRank{} for \AmesNumericColumns{} columns and a condition number of $\AmesConditionNumber$. Ordinary least squares has no unique solution under these conditions, and the minimum-norm solution returned by the solver was used. The penalties of Ridge and Lasso make the problem well posed.
+
+\input{../artifacts/tables/q3_correlated.tex}
+
+\input{../artifacts/tables/q3_vif.tex}
+
+Five houses above \AmesLargeArea{} square feet are flagged as unusual in the description of the data, which recommends excluding them from regression exercises \citep{decock2011ames}. Three of them are in the training partition and none in the validation partition. Two of the three have living areas of \LargeSaleOneArea{} and \LargeSaleTwoArea{} square feet and sold for only \$\LargeSaleOnePrice{} and \$\LargeSaleTwoPrice{}, whereas the third, with \LargeSaleThreeArea{} square feet, sold for \$\LargeSaleThreePrice{} (\cref{fig:q3-target}). All houses were kept, because removing observations is a modelling decision that would have to follow a rule fixed before the split, and the effect of removing the training houses is reported as a sensitivity analysis in \cref{sec:errors-regression}. The audit also found \AmesDuplicateGroups{} groups of houses that are identical on every predictor, \AmesDuplicateHouses{} houses in all, and \AmesDuplicateSpanning{} of the groups spans two partitions. Such a pair could let a model recall a near-identical house, but the effect is limited to a single house per group.
+
+The Ames preprocessing differs by model. Ordinary least squares and the penalised models receive median-imputed numeric predictors with missing-value indicators, standardised, and one-hot encoded categorical predictors. Categories seen in fewer than one percent of the training houses share an infrequent level, as do categories unseen in training. The training partition had \AmesInfrequentLevels{} such infrequent levels, and the validation partition contained \AmesUnseenCells{} values in \AmesUnseenRows{} houses whose category was never seen in training, which is too few to affect the comparison. Ordinary least squares drops one level per factor to avoid exactly collinear dummy columns and encodes an unseen level as the reference level. The tree models skip the scaling.
+
+\subsection{Partitions}\label{sec:partitions}
+The data were divided into training, validation and test sets in the proportions $64/16/20$ with seed \SeedN. A random \SI{20}{\percent} of the rows was drawn first as the test set, and then a random \SI{20}{\percent} of the remaining rows as the validation set. SUPPORT2 was stratified on the outcome and yielded \SplitTrainN{}, \SplitValN{} and \SplitTestN{} patients. Ames was stratified on deciles of the sale price and yielded \AmesTrainN{}, \AmesValN{} and \AmesTestN{} houses (\cref{tab:split-sizes}). The deciles only served to stratify the split, and no model parameter was fitted to them. Hyperparameters were tuned by \FoldsN-fold cross-validation inside the training set. The validation set was used for diagnostics and for comparing tuned models, and the test set was reserved for a single final evaluation (\cref{sec:selection}). This arrangement separates tuning, comparison and final estimation, so that the final estimate is not influenced by decisions made on the same rows.
+
+\input{../artifacts/tables/q1_split_sizes.tex}
+
+\subsection{Stratified and ordinary random sampling}\label{sec:stratification}
+To quantify what stratification achieves, both sampling schemes were repeated for \SamplingSeedsN{} seeds. For every partition and every cross-validation fold, the absolute deviation of the positive share from the prevalence in the full data was recorded (\cref{tab:stratification,fig:stratification}). Under random sampling the median deviation of the validation set was \DevValRandMedian{} percentage points, its 95th percentile was \DevValRandPNinetyFive{} and its maximum was \DevValRandMax{}. A single cross-validation fold deviated by up to \DevFoldRandMax{} points. Stratified sampling kept the deviation of every partition and fold at or below \DevStratMaxAll{} points. The empirical standard deviation of the validation prevalence under random sampling, \SdValRandEmp{} points, agrees with the finite-population value of \SdValRandAna{} points (\cref{tab:sampling-sd}), and the stratified deviation stays within the rounding of the class counts. Because Macro-F1 depends on the share of the minority class, a validation set whose prevalence deviates by this much changes the metric even when the model is unchanged.
+
+\input{../artifacts/tables/q1_stratification.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{q1_stratification.pdf}
+\caption{Deviation of the positive share from the full-data prevalence over \SamplingSeedsN{} seeds. Boxes span the 5th to 95th percentile with the median marked, and crosses mark the maximum.}\label{fig:stratification}
+\end{figure}
+
+\input{../artifacts/tables/q1_sampling_sd.tex}
+
+Stratification can itself fail or mislead. It cannot separate related rows: if one patient contributed several rows, stratified splitting would place them in different partitions, and a grouped split would be required. The identifier check found no repeated patients here. It controls only the label distribution and not shifts in the distribution of the predictors given the label, such as drift across the 1989 to 1994 enrolment period. With very rare classes it can fail to place every class in every fold, and with a continuous target the strata must be constructed, as was done for Ames. Ordinary random sampling is acceptable when the sample is large and the classes are balanced, because the deviations are then small relative to the quantity being estimated.
+
+\subsection{Leakage-safe preprocessing}\label{sec:preprocessing}
+Every transformation is a step of a scikit-learn pipeline, so medians, means, category sets and bin edges are learned from the rows on which the pipeline is fitted. Under cross-validation they are refitted on each training fold. Tests confirm that the fitted medians equal the training medians and that validation rows with unseen categories pass through every preprocessor. \Cref{tab:preprocessing} summarises the design for each model family. Standardisation matters for logistic regression and $k$-nearest neighbours, because the penalty and the distance depend on the scale of the features, and it is unnecessary for trees. The Gaussian Naive Bayes model assumes normal class-conditional densities and therefore receives power-transformed numeric variables only, whereas the categorical Naive Bayes model receives quantile-binned numeric variables and integer-coded categories. Categorical variables receive an explicit level for missing values. Categories unseen during fitting share a level in the one-hot encodings and receive a reserved code in the integer encoding. Median imputation of variables that are mostly missing creates many identical values, so quantile bins merge: \MergedBinsN{} numeric variables kept fewer bins than requested, and \texttt{adlp} kept a single bin, so that it enters the categorical Naive Bayes model only through its missing-value indicator. The data contain no free text, so tokenisation and vectorisation do not apply. A text field would be vectorised inside the pipeline, which keeps the vocabulary and the inverse document frequencies training-only.
+
+\input{../artifacts/tables/q1_preprocessing.tex}
+
+\subsection{Controlled leakage demonstration}\label{sec:leakage}
+Two protocols were compared on the same folds with the same classifier, logistic regression with $C=1$, preceded by the same preprocessing and by univariate feature selection. The valid protocol refits imputation, scaling, encoding and selection on each training fold. The leaky (invalid) protocol, shown for demonstration only, fits the same steps once on all training rows, including the rows that each fold later holds out. It never entered model selection. The validation set is touched by neither protocol. Both protocols end in the same final model, so their validation scores coincide and only their cross-validation estimates can differ.
+
+With \LeakKN{} selected features the two protocols gave the same cross-validation Macro-F1 of \LeakValidCV{}, against \LeakValidationF{} on the validation set (\cref{tab:leakage}). The ten strongest features are genuine signals, so the selector had no occasion to exploit chance. The effect appears when the selector can choose among uninformative columns. After \LeakAmpNoiseN{} independent noise columns were appended and \LeakAmpKN{} features were kept, the selector retained \LeakAmpNoiseSelectedN{} noise columns. The leaky protocol then reported a cross-validation Macro-F1 of \LeakAmpLeakyCV{}, whereas the valid protocol reported \LeakAmpValidCV{} and the validation set gave \LeakAmpValidation{}. \Cref{fig:leakage} and \cref{tab:leakage-grid} show the full grid. In every cell with more than ten selected features, the leaky protocol reported a higher cross-validation score than the valid protocol, and the largest difference, \LeakAmpLeakyOverValid{}, occurred where the selector could choose among the most noise columns.
+
+The apparent improvement is untrustworthy because it exists only in the estimate and not in the model. The final model is unchanged and its validation score is the same. The held-out folds took part in choosing the features, so chance correlations with the label in those rows made noise columns look informative, and the estimate describes how well the procedure fitted these particular rows rather than how it will perform on unseen patients.
+
+\input{../artifacts/tables/q1_leakage.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{q1_leakage.pdf}
+\caption{Cross-validation Macro-F1 of the valid and the leaky (invalid) protocol, with one standard deviation over folds, and Macro-F1 of the shared final model on the validation set, against the number of noise columns appended. With ten selected features the two protocols coincide.}\label{fig:leakage}
+\end{figure}
+
+\input{../artifacts/tables/q1_leakage_grid.tex}
+
+A second kind of leakage was demonstrated with the valid pipeline unchanged. When charges, total costs and the do-not-resuscitate order with its timing were admitted as predictors, the cross-validation Macro-F1 rose from \LeakValidCV{} to \LeakPostCV{} and the validation Macro-F1 from \LeakValidationF{} to \LeakPostValidation{}. The selector retained the do-not-resuscitate indicators. Because the validation rows improved too, the gain is not a statistical artefact of the protocol. It is untrustworthy for a different reason: these variables are recorded after the baseline and may reflect the clinicians' assessment of a deteriorating patient, so a model that uses them would reproduce a consequence of the outcome instead of predicting it and could not be applied at the prediction time. No resampling scheme can detect this problem, since it is present in every partition.
+
+\subsection{Experimental protocol and failure modes}\label{sec:failure-modes}
+\Cref{fig:protocol} summarises the protocol. Several failure modes can invalidate reported results even though the code runs without error.
+
+\begin{figure}[t]
+\centering
+\input{figures/protocol}
+\caption{Experimental protocol. Partitions are fixed once. Models are tuned by cross-validation on the training set, compared on the validation set and evaluated once on the test set after the candidates are frozen.}\label{fig:protocol}
+\end{figure}
+
+\begin{enumerate}
+  \item \emph{Fitting transformations or feature selection before splitting.} Held-out rows influence the fitted statistics, and the code still runs because the leak is silent. The symptom is a cross-validation score above the validation score, as in the demonstration above. Every fitted step therefore lives inside a pipeline, and a test checks that fitted statistics equal training-row statistics.
+  \item \emph{Using information that is unavailable at prediction time.} Costs, orders and prognoses recorded during the stay are consequences of the outcome. Both cross-validation and validation scores improve, so the symptom is performance that looks implausibly good. A fixed list of excluded variables is applied before any split.
+  \item \emph{Evaluating repeatedly on the same held-out data.} Choosing the best of many candidates on one set inflates its score. Tuning is confined to cross-validation on the training set, and the test set sits behind a guarded loader that opens once, after the candidates are frozen.
+  \item \emph{Related rows in different partitions.} Duplicated rows or repeated patients let a model memorise, and the code runs normally. The audit checks for duplicated rows and identifiers, and none were found.
+  \item \emph{Tuning a decision threshold or a resampling scheme on the rows that are later scored.} The reported metric then reflects the tuning. Thresholds are chosen on out-of-fold training predictions only.
+\end{enumerate}

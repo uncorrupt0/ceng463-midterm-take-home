@@ -1,0 +1,29 @@
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{llrrrrr}
+\caption{Validation errors of the finalized candidate by disease group, by number of missing laboratory values (quartiles of the validation set) and by predicted probability of death.}\label{tab:q2-error-strata}\\
+\toprule
+Stratum & Level & Patients & Errors & Error rate & False neg. & False pos. \\
+\midrule\endfirsthead
+\toprule
+Stratum & Level & Patients & Errors & Error rate & False neg. & False pos. \\
+\midrule\endhead
+\bottomrule\endfoot
+disease group & ARF/MOSF w/Sepsis & 569 & 194 & 0.341 & 42 & 152 \\
+disease group & CHF & 230 & 11 & 0.048 & 7 & 4 \\
+disease group & COPD & 146 & 22 & 0.151 & 8 & 14 \\
+disease group & Cirrhosis & 82 & 15 & 0.183 & 9 & 6 \\
+disease group & Colon Cancer & 86 & 5 & 0.058 & 3 & 2 \\
+disease group & Coma & 95 & 28 & 0.295 & 4 & 24 \\
+disease group & Lung Cancer & 140 & 20 & 0.143 & 12 & 8 \\
+disease group & MOSF w/Malig & 109 & 39 & 0.358 & 5 & 34 \\
+missing laboratory values & 0 to 1 & 406 & 97 & 0.239 & 28 & 69 \\
+missing laboratory values & 2 to 3 & 595 & 154 & 0.259 & 35 & 119 \\
+missing laboratory values & 4 & 136 & 27 & 0.199 & 10 & 17 \\
+missing laboratory values & 5 to 10 & 320 & 56 & 0.175 & 17 & 39 \\
+predicted probability & [0.0, 0.2) & 537 & 19 & 0.035 & 19 & 0 \\
+predicted probability & [0.2, 0.4) & 270 & 32 & 0.119 & 32 & 0 \\
+predicted probability & [0.4, 0.6) & 223 & 113 & 0.507 & 39 & 74 \\
+predicted probability & [0.6, 0.8) & 199 & 106 & 0.533 & 0 & 106 \\
+predicted probability & [0.8, 1.0) & 228 & 64 & 0.281 & 0 & 64 \\
+\end{longtable}

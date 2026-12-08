@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Standard deviation of the positive share under random sampling, estimated over 1,000 seeds (empirical) and from the finite-population formula (analytical), and the maximum deviation under stratified sampling against its rounding bound. All values are in percentage points.}
+\label{tab:sampling-sd}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Partition & n & Empirical SD & Analytical SD & Stratified maximum & Rounding bound \\
+\midrule
+Training set & 5{,}827 & 0.339 & 0.344 & 0.006 & 0.017 \\
+Validation set & 1{,}457 & 1.033 & 1.052 & 0.024 & 0.069 \\
+Test set & 1{,}821 & 0.916 & 0.919 & 0.000 & 0.055 \\
+Cross-validation fold & 1{,}165 & 1.204 & 1.199 & 0.019 & 0.086 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Validation Macro-F1 under Gaussian noise of standard deviation $\delta$ times the training-set standard deviation of each numeric predictor (mean $\pm$ sample standard deviation over ten realisations; the clean condition has none). The relative drop compares $\delta = 1.5$ with the clean score; retention is the mean Macro-F1 over the severity range (trapezoid rule) divided by the clean score.}
+\label{tab:q5-robustness}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & $\delta = 0$ & $\delta = 0.25$ & $\delta = 0.5$ & $\delta = 1$ & $\delta = 1.5$ & Relative drop & Retention \\
+\midrule
+Random forest & 0.744 & 0.737 $\pm$ 0.006 & 0.733 $\pm$ 0.008 & 0.711 $\pm$ 0.008 & 0.677 $\pm$ 0.012 & 9.0\% & 0.965 $\pm$ 0.009 \\
+Logistic regression & 0.733 & 0.734 $\pm$ 0.005 & 0.724 $\pm$ 0.005 & 0.693 $\pm$ 0.010 & 0.657 $\pm$ 0.014 & 10.4\% & 0.962 $\pm$ 0.008 \\
+Gradient boosting & 0.747 & 0.746 $\pm$ 0.004 & 0.739 $\pm$ 0.009 & 0.706 $\pm$ 0.009 & 0.661 $\pm$ 0.007 & 11.6\% & 0.959 $\pm$ 0.007 \\
+Decision tree & 0.726 & 0.722 $\pm$ 0.008 & 0.714 $\pm$ 0.009 & 0.688 $\pm$ 0.007 & 0.656 $\pm$ 0.011 & 9.7\% & 0.961 $\pm$ 0.007 \\
+Naive Bayes & 0.726 & 0.724 $\pm$ 0.005 & 0.721 $\pm$ 0.005 & 0.704 $\pm$ 0.007 & 0.683 $\pm$ 0.005 & 5.9\% & 0.978 $\pm$ 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}

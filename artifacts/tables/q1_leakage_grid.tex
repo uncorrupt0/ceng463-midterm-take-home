@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Cross-validation Macro-F1 of the valid and the leaky (invalid) protocol against the validation Macro-F1 of the same final model, for $q$ uninformative columns appended and $k$ features selected. Noise kept counts the selected noise columns, and each gap is the cross-validation score minus the validation score.}
+\label{tab:leakage-grid}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$q$ & $k$ & Valid CV & Leaky CV & Validation & Noise kept & Valid gap & Leaky gap \\
+\midrule
+0 & 10 & 0.742 & 0.742 & 0.734 & 0 & 0.008 & 0.008 \\
+0 & 50 & 0.742 & 0.747 & 0.739 & 0 & 0.003 & 0.007 \\
+100 & 10 & 0.742 & 0.742 & 0.734 & 0 & 0.008 & 0.008 \\
+100 & 50 & 0.744 & 0.750 & 0.724 & 8 & 0.020 & 0.026 \\
+100 & 100 & 0.747 & 0.749 & 0.724 & 39 & 0.023 & 0.025 \\
+500 & 10 & 0.742 & 0.742 & 0.734 & 0 & 0.008 & 0.008 \\
+500 & 50 & 0.734 & 0.746 & 0.722 & 10 & 0.011 & 0.024 \\
+500 & 100 & 0.730 & 0.755 & 0.728 & 48 & 0.002 & 0.027 \\
+\bottomrule
+\end{tabular}
+\end{table}

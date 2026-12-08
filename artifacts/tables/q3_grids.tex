@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Regression search spaces. Every setting is evaluated by the same five-fold cross-validation on the training partition and the selection criterion is the cross-validation RMSE in USD.}
+\label{tab:q3-grids}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.2cm}r}
+\toprule
+Model & Representation & Hyperparameters searched & Settings \\
+\midrule
+Dummy & mean or median of the training prices & -- & 2 \\
+OLS & median imputation, standardised, one-hot (first level dropped) & -- & 1 \\
+Ridge & as OLS, all levels kept & alpha: 60 log-spaced values from 0.01 to 100000 & 60 \\
+Lasso & as Ridge & alpha: 60 log-spaced values from 6.37 to 6.37e+04 & 60 \\
+Decision tree & median imputation, one-hot, no scaling & max depth in \{2, 4, 6, 8, 10, 12, None\}; min samples per leaf in \{1, 5, 10, 20\} & 28 \\
+Random forest & as the tree & trees in \{200, 500\}; max features in \{0.33, 0.5, 1\}; min samples per leaf in \{1, 3, 5\} & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}

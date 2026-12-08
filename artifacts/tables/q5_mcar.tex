@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Validation Macro-F1 when a further share of the observed numeric cells is set to missing completely at random (mean $\pm$ sample standard deviation over ten realisations). Each pipeline imputes with its own training medians.}
+\label{tab:q5-mcar}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & No masking & 10\% masked & 25\% masked & 40\% masked \\
+\midrule
+Random forest & 0.744 & 0.737 $\pm$ 0.007 & 0.714 $\pm$ 0.010 & 0.689 $\pm$ 0.009 \\
+Logistic regression & 0.733 & 0.696 $\pm$ 0.008 & 0.634 $\pm$ 0.010 & 0.573 $\pm$ 0.011 \\
+Gradient boosting & 0.747 & 0.736 $\pm$ 0.006 & 0.714 $\pm$ 0.007 & 0.689 $\pm$ 0.012 \\
+Decision tree & 0.726 & 0.703 $\pm$ 0.008 & 0.665 $\pm$ 0.008 & 0.624 $\pm$ 0.010 \\
+Naive Bayes & 0.726 & 0.722 $\pm$ 0.006 & 0.716 $\pm$ 0.005 & 0.706 $\pm$ 0.007 \\
+\bottomrule
+\end{tabular}
+\end{table}

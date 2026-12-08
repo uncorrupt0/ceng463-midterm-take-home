@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Controlled leakage demonstration on SUPPORT2 with logistic regression ($C=1$). Cross-validation scores are mean and standard deviation over five folds of the training set. Within each setting the valid and the leaky protocol end in the same final model, so their validation scores coincide. The last row keeps the valid pipeline but admits variables recorded after the baseline.}
+\label{tab:leakage}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.6cm}rr}
+\toprule
+Setting & Protocol & CV Macro-F1 & Validation Macro-F1 \\
+\midrule
+Ten features selected & Valid: all steps refitted per fold & 0.742 $\pm$ 0.009 & 0.734 \\
+ & Leaky (invalid; demonstration only) & 0.742 $\pm$ 0.009 & 0.734 \\
+100 features selected, 500 noise columns added & Valid: all steps refitted per fold & 0.730 $\pm$ 0.010 & 0.728 \\
+ & Leaky (invalid; demonstration only) & 0.755 $\pm$ 0.015 & 0.728 \\
+Post-baseline variables added & Valid pipeline with invalid information (demonstration only) & 0.830 $\pm$ 0.014 & 0.831 \\
+\bottomrule
+\end{tabular}
+\end{table}

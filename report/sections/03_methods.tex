@@ -1,0 +1,130 @@
+\subsection{Notation}\label{sec:notation}
+\Cref{tab:notation} lists the symbols used in the report. Sample sizes and dimensions refer to the set under discussion, and a hat marks a prediction.
+
+\begin{table}[t]
+\centering
+\caption{Notation.}\label{tab:notation}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{9.6cm}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$, $p$ & number of observations and of predictors \\
+$x_i\in\mathbb{R}^p$, $y_i$ & predictors and response of observation $i$ (the response is $0$ or $1$ for classification) \\
+$\hat y_i$ & predicted class or predicted sale price \\
+$\hat p_i$ & predicted probability of death for observation $i$ \\
+$\tau$ & decision threshold applied to $\hat p_i$ \\
+$C$, $\rho$ & inverse penalty strength and L1 ratio of logistic regression \\
+$\omega_c$ & weight of class $c$ in the training loss \\
+$\alpha$ & penalty strength of Ridge and Lasso, and smoothing constant of categorical Naive Bayes \\
+$k$ & number of neighbours \\
+$w$, $b$ & coefficient vector and intercept of a linear model \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Classification models and representations (Question 2)}\label{sec:methods-classification}
+Four classifiers were compared on one task, the prediction of in-hospital death from the \SupportPredictorsN{} baseline predictors. The majority-class baseline predicts the most frequent training class for every patient and fixes the reference against which the other models are read.
+
+\emph{Logistic regression} minimised the regularised negative log-likelihood
+\begin{equation}\label{eq:logistic}
+\min_{w,b}\;\frac{1-\rho}{2}\lVert w\rVert_2^2+\rho\lVert w\rVert_1+C\sum_{i=1}^{n}\omega_{y_i}\log\!\left(1+e^{-\tilde y_i\,(w^\top x_i+b)}\right),
+\end{equation}
+where $\tilde y_i=2y_i-1$. An L1 ratio $\rho=0$ gives a ridge-type penalty, $\rho=1$ a lasso-type penalty and intermediate values an elastic net. The class weights were $\omega_c=1$ or the balanced weights $\omega_c=n/(2n_c)$, where $n_c$ is the number of training patients of class $c$. Numeric predictors were standardised so that the penalty treats them comparably.
+
+\emph{Naive Bayes} assumes that the predictors are conditionally independent given the class. Because SUPPORT2 mixes skewed numeric, binary and nominal predictors, no single variant fits the data naturally, so two representations were compared, in line with the permitted compatible-representation choice of the brief. In the categorical representation the numeric predictors were discretised into quantile bins with a number of bins chosen by cross-validation \citep{dougherty1995supervised}, the categorical predictors were integer-coded and missing-value indicators were added, and \texttt{CategoricalNB} estimated
+\begin{equation}\label{eq:categorical-nb}
+\hat P(x_j=m\mid c)=\frac{N_{jmc}+\alpha}{N_c+\alpha\,K_j},
+\end{equation}
+where $N_{jmc}$ counts training patients of class $c$ whose predictor $j$ takes the code $m$, and $K_j$ is the number of codes, including a reserved code for categories that were unseen during fitting. In the Gaussian representation only the numeric predictors were used, after a Yeo--Johnson power transformation fitted on the training rows to reduce skewness \citep{yeo2000new}, and \texttt{GaussianNB} fitted a normal density to every predictor and class with a variance increased by a fraction of the largest variance for numerical stability. Predictions maximised $\log \hat P(c)+\sum_j\log \hat P(x_j\mid c)$ in both cases.
+
+\emph{$k$-nearest neighbours} classified a patient by the labels of the $k$ closest training patients under a Minkowski distance with exponent $q\in\{1,2\}$. Votes were uniform or weighted by the inverse distance, and the predicted probability of death was the weighted share of neighbours who died. Distances depend on scale, so the scaler (standard or robust) was treated as a hyperparameter, which is the controlled preprocessing choice that the brief allows for a model with one numerical parameter.
+
+\subsection{Evaluation measures}\label{sec:measures}
+For the positive class (death) let $\mathrm{TP}$, $\mathrm{FP}$, $\mathrm{FN}$ and $\mathrm{TN}$ be the entries of the confusion matrix at the threshold $\tau$, where a patient is predicted to die if $\hat p_i\ge\tau$. Precision is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, recall is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$, and F1 is their harmonic mean. Macro-F1 is the unweighted mean of the F1 scores of the two classes,
+\begin{equation}\label{eq:macro-f1}
+\text{Macro-F1}=\tfrac12\left(\mathrm{F1}_{\text{died}}+\mathrm{F1}_{\text{survived}}\right),
+\end{equation}
+so a model that ignores the minority class cannot score well. The area under the ROC curve (ROC-AUC) is the probability that a randomly chosen patient who died receives a higher $\hat p_i$ than a randomly chosen survivor. The area under the precision--recall curve was computed as average precision,
+\begin{equation}\label{eq:average-precision}
+\mathrm{AP}=\sum_{m}(R_m-R_{m-1})\,P_m,
+\end{equation}
+where $P_m$ and $R_m$ are precision and recall at the $m$-th distinct threshold. The Brier score $n^{-1}\sum_i(\hat p_i-y_i)^2$ \citep{brier1950verification} measures the quality of the probabilities themselves. Deaths make up only \PrevalenceTrain{} of the training patients, and at such a prevalence the ROC-AUC can look favourable while precision remains low, which is why the precision--recall curve is the more informative threshold-free view \citep{saito2015precision}. The target is binary, so no multiclass ROC formulation was needed.
+
+The selection metric was fixed before any model was compared: Macro-F1 chose among the settings of every grid, and average precision was reported alongside it as the threshold-free companion. Accuracy, ROC-AUC, the Brier score and the per-class precision, recall and F1 were reported to examine what the selection metric hides.
+
+\subsection{Class imbalance, decision threshold and error analysis}\label{sec:methods-imbalance}
+Three interventions against class imbalance were studied, each changing one element and nothing else. First, the tuned logistic regression was refitted with the class weights set to one and to the balanced weights, with every other hyperparameter fixed, and both versions were scored by the same cross-validation and on the validation set. Second, for Naive Bayes the fitted class prior was replaced by equal priors. Third, the threshold $\tau$ of the unweighted logistic regression was chosen as
+\begin{equation}\label{eq:threshold}
+\tau^\ast=\operatorname*{arg\,max}_{\tau\in\{0.05,0.06,\dots,0.95\}}\ \text{Macro-F1 of the out-of-fold predictions at }\tau,
+\end{equation}
+where the out-of-fold predictions were produced on the training set by the shared folds and ties were resolved towards the smaller threshold. Only training rows enter \cref{eq:threshold}, so $\tau^\ast$ was fixed before the validation set was scored.
+
+The finalised candidate for the error analysis was the trained model with the highest cross-validation Macro-F1. Twelve of its misclassified validation patients were then selected by four fixed rules, without any manual choice, and ties were broken by patient identifier: the three false negatives with the lowest predicted probability of death, the three false positives with the highest, the three remaining errors closest to the threshold, and the three remaining errors with the most missing laboratory values. The remaining analysis grouped all validation errors by disease group, by the number of missing laboratory values and by predicted probability. No test-set row was inspected.
+
+\subsection{Regression models and complexity (Question 3)}\label{sec:methods-regression}
+Six regression models were fitted to the sale price in US dollars. The baseline predicted the training mean, or in a second variant the training median, since the price is right-skewed. In their scikit-learn forms, ordinary least squares, Ridge and Lasso solve
+\begin{align}
+\hat w_{\text{OLS}}&=\operatorname*{arg\,min}_{w,b}\ \lVert y-Xw-b\mathbf 1\rVert_2^2,\label{eq:ols}\\
+\hat w_{\text{Ridge}}&=\operatorname*{arg\,min}_{w,b}\ \lVert y-Xw-b\mathbf 1\rVert_2^2+\alpha\lVert w\rVert_2^2,\label{eq:ridge}\\
+\hat w_{\text{Lasso}}&=\operatorname*{arg\,min}_{w,b}\ \tfrac{1}{2n}\lVert y-Xw-b\mathbf 1\rVert_2^2+\alpha\lVert w\rVert_1.\label{eq:lasso}
+\end{align}
+The penalty $\alpha$ is therefore scaled differently in \cref{eq:ridge,eq:lasso}, and the values are not comparable between the two models. The quadratic penalty of ridge regression shrinks all coefficients smoothly \citep{hoerl1970ridge}, whereas the absolute-value penalty of the lasso sets some coefficients exactly to zero \citep{tibshirani1996regression}. For standardised columns the smallest penalty at which every Lasso coefficient is zero is $\alpha_{\max}=\max_j\lvert x_j^\top(y-\bar y)\rvert/n$, and the Lasso grid ran from $10^{-4}\alpha_{\max}$ to $\alpha_{\max}$ on a logarithmic scale, computed from the training design matrix only. The elastic net was introduced to cope with groups of correlated predictors, among which the lasso tends to keep one arbitrarily \citep{zou2005regularization}, which is the behaviour examined in \cref{sec:regularisation}.
+
+The nonlinear models were a regression tree and a random forest \citep{breiman2001random}. Trees are invariant to monotone rescaling, so they received median-imputed numeric predictors without scaling, whereas the linear models received standardised numeric predictors. Both used one-hot encoded categorical predictors, with missing-value indicators for the numeric predictors that had missing training values. For ordinary least squares one dummy per factor was dropped, to avoid exactly collinear columns, and an unseen level was encoded as the dropped reference level.
+
+Model complexity was varied in two ways. The depth of a regression tree ranged over \TreeCurveDepthsN{} values from one to unlimited, and the degree of a polynomial regression on five numeric predictors (living area, total basement area, garage area, year built and lot area) ranged from one to four, for ordinary least squares and for Ridge with a penalty fixed in advance by cross-validation at the highest degree. Training and cross-validation errors were compared through the bias--variance decomposition of the expected squared error \citep{hastie2009elements},
+\begin{equation}\label{eq:bias-variance}
+\mathbb{E}\!\left[\bigl(y-\hat f(x)\bigr)^2\right]=\operatorname{Bias}\bigl(\hat f(x)\bigr)^2+\operatorname{Var}\bigl(\hat f(x)\bigr)+\sigma^2,
+\end{equation}
+where $\sigma^2$ is the irreducible noise. As an additional variant, the Ridge pipeline was fitted to $\log y$ and its predictions were back-transformed with the exponential function. The back-transformed prediction estimates a conditional median rather than a conditional mean.
+
+Errors were measured by the mean absolute error, the root mean squared error and the coefficient of determination,
+\begin{equation}\label{eq:regression-metrics}
+\mathrm{MAE}=\frac1n\sum_i\lvert y_i-\hat y_i\rvert,\qquad
+\mathrm{RMSE}=\sqrt{\frac1n\sum_i(y_i-\hat y_i)^2},\qquad
+R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2},
+\end{equation}
+with MAE and RMSE in US dollars. Under Gaussian errors the ratio $\mathrm{RMSE}/\mathrm{MAE}$ is about \num{1.25}, and larger values indicate heavy-tailed errors. The RMSE in dollars, estimated by cross-validation on the training set, selected among the settings of every grid.
+
+\subsection{Trees, bagging and boosting (Question 4)}\label{sec:methods-trees}
+\emph{Decision trees.} A classification tree partitions the predictor space by recursive binary splits \citep{breiman1984classification}. At a node $t$ with class proportions $p_{tc}$, the Gini impurity and the entropy are
+\begin{equation}\label{eq:impurity}
+G(t)=1-\sum_{c}p_{tc}^{2},\qquad H(t)=-\sum_{c}p_{tc}\log_2 p_{tc},
+\end{equation}
+and the split of $t$ into a left and a right child with $n_L$ and $n_R$ of its $n_t$ patients is the one with the largest impurity decrease $I(t)-\tfrac{n_L}{n_t}I(t_L)-\tfrac{n_R}{n_t}I(t_R)$. The \texttt{log\_loss} option of scikit-learn is the same criterion as the entropy, so two criteria were compared. Three controls limited the size of the tree: the maximum depth, the minimum number of patients per leaf, and cost-complexity pruning, which minimises $R_\alpha(T)=R(T)+\alpha\lvert T\rvert$, the total leaf impurity $R(T)$ plus a penalty $\alpha$ per leaf \citep{breiman1984classification}. The penalties were taken from a fixed grid, so that no value was derived from the data. Class weighting multiplies the contribution of every patient to the impurities and leaf proportions by $\omega_{y_i}$, as in \cref{eq:logistic}, and was searched for the tree, the random forest and the weak learner of AdaBoost.
+
+\emph{Bagging and random forests.} Bagging fits $B$ trees to bootstrap samples of the training patients and averages their predicted probabilities \citep{breiman1996bagging}. A random forest additionally lets every split choose among a random subset of $m$ of the $p$ encoded predictors \citep{breiman2001random}. If the $B$ predictions at a point have common variance $\sigma^2$ and pairwise correlation $\rho$, their average has variance
+\begin{equation}\label{eq:ensemble-variance}
+\operatorname{Var}\!\Bigl(\tfrac1B\sum_{b=1}^{B}T_b\Bigr)=\rho\,\sigma^2+\frac{1-\rho}{B}\,\sigma^2,
+\end{equation}
+so that more trees remove only the second term, while a smaller $m$ lowers $\rho$ at the price of weaker individual trees \citep{hastie2009elements}. The correlation in \cref{eq:ensemble-variance} refers to the variation over training samples. It cannot be measured from a single fitted forest, and the agreement among the trees of one forest was therefore measured on the validation patients: $\bar\rho$ is the mean pairwise correlation of the trees' predicted probabilities across patients, and $\bar\sigma^2$ their mean variance. The squared error of an average also decomposes exactly,
+\begin{equation}\label{eq:ambiguity}
+\frac1B\sum_{b}\overline{(T_b-y)^2}=\overline{(\bar T-y)^2}+\overline{\frac1B\sum_{b}(T_b-\bar T)^2},
+\end{equation}
+where $\bar T$ is the forest's prediction and the bar denotes the mean over patients. The Brier score of a single tree therefore exceeds that of the forest by the mean disagreement among the trees, which is the gain from averaging. The out-of-bag score evaluates each patient only with the trees whose bootstrap sample did not contain the patient.
+
+\emph{Boosting.} Boosting fits learners in sequence, each one concentrating on what the previous ones got wrong. AdaBoost in its multiclass form SAMME \citep{freund1997decision,zhu2009multi} keeps a weight $w_i^{(m)}$ for every patient. For a weak learner $T_m$ fitted to the weighted sample with weighted error $\epsilon_m$, it sets $\alpha_m=\eta\log\frac{1-\epsilon_m}{\epsilon_m}$ for two classes, multiplies the weight of every misclassified patient by $e^{\alpha_m}$, renormalises, and predicts by the sign of $\sum_m\alpha_m(2T_m(x)-1)$. Here $\eta$ is the learning rate. Gradient boosting \citep{friedman2001greedy} builds an additive model $F_m=F_{m-1}+\eta\,h_m$ in the log-odds, where the regression tree $h_m$ is fitted to the negative gradient of the log-loss, $y_i-\sigma(F_{m-1}(x_i))$, with $\sigma$ the logistic function, and every tree may be fitted to a random fraction of the patients. In both methods a smaller $\eta$ shrinks the contribution of each round and therefore calls for more rounds. Boosting mainly lowers the bias of a weak learner, whereas bagging lowers the variance of a strong one.
+
+\emph{Importance.} The built-in importance of a forest or of a boosted model is the total impurity decrease that splits on a predictor achieve in the training data, normalised to sum to one; for a categorical predictor the importances of its one-hot columns and of the missing-value indicators were summed. The permutation importance of predictor $j$ is $s-\tfrac1R\sum_{r=1}^{R}s\bigl(\tilde X^{(j,r)}\bigr)$, where $s$ is the validation Macro-F1 of the fitted pipeline and $\tilde X^{(j,r)}$ is the raw validation frame with column $j$ shuffled in repetition $r$. Impurity-based importance favours predictors with many possible split points \citep{strobl2007bias}, and permuting one of several dependent predictors creates combinations of values that do not occur \citep{hooker2021unrestricted,strobl2008conditional}.
+
+\subsection{Robustness, uncertainty and model selection (Question 5)}\label{sec:methods-selection}
+\emph{Candidate set and pre-registration.} The finalized candidates and every rule below were fixed in the configuration of the study before any robustness, bootstrap or selection result was computed: logistic regression, Naive Bayes, the pruned tree, the random forest and gradient boosting, with $k$-nearest neighbours and AdaBoost added only if their cross-validated Macro-F1 lay within one fold standard deviation of the best candidate's. Each candidate is the configuration that was selected by cross-validation and fitted once on the training set, and the fitted pipelines were used unchanged in every later analysis.
+
+\emph{Corruption model.} The scenario was measurement noise on the \RobustNumericN{} numeric predictors of the validation set,
+\begin{equation}\label{eq:corruption}
+\tilde x_{ij}=\operatorname{clip}\!\bigl(x_{ij}+\varepsilon_{ij};\ \min_j,\max_j\bigr),\qquad \varepsilon_{ij}\sim\mathcal N\!\bigl(0,(\delta\,s_j)^2\bigr),
+\end{equation}
+where $s_j$, $\min_j$ and $\max_j$ are the training-set standard deviation, minimum and maximum of predictor $j$ and $\delta\in\{\RobustSeverityList{}\}$ is the severity; $\delta=0$ is the clean condition. Missing cells, binary indicators and categorical predictors were left unchanged. Clipping prevents physically impossible values, such as a negative urine output, and slightly reduces the effective noise in the tails. For each severity, \RobustRealisations{} independent realisations were drawn, and the corrupted frame of each realisation was created once and scored by every candidate, so that all models faced identical rows. Nothing was refitted on corrupted data. With $\overline{F}(\delta)$ the mean Macro-F1 over realisations, the degradation was summarised by the relative drop at the largest severity, $\bigl(\overline{F}(0)-\overline{F}(\delta_{\max})\bigr)/\overline{F}(0)$, and by the retention
+\begin{equation}\label{eq:retention}
+\mathrm{retention}=\frac{1}{\overline{F}(0)\,\delta_{\max}}\sum_{t}\frac{\overline{F}(\delta_t)+\overline{F}(\delta_{t+1})}{2}\,(\delta_{t+1}-\delta_t),
+\end{equation}
+the area under the degradation curve (trapezoid rule) divided by the severity range and by the clean score. Dividing by the clean score keeps the clean performance, which the performance criterion already counts, from being counted twice. A secondary scenario removed a further \McarRateList{} of the observed numeric cells completely at random.
+
+\emph{Paired bootstrap.} The uncertainty of the difference in Macro-F1 between two models was estimated by resampling the validation patients. The sampling unit was one patient, each of the \BootResamples{} resamples drew as many patients as the validation set contains with replacement, both models were scored on the same resample, and the statistic was $\hat\Delta=\text{Macro-F1}(A)-\text{Macro-F1}(B)$ \citep{efron1993introduction}. The 95\,\% percentile interval is formed by the 2.5th and 97.5th percentiles of the resampled differences. The bias-corrected and accelerated (BCa) interval adjusts these percentiles for the bias and the skewness of the bootstrap distribution \citep{efron1987better}; it was computed with the implementation of SciPy \citep{virtanen2020scipy}. The two models of the primary contrast were those with the highest cross-validated Macro-F1, a rule that does not use the validation set.
+
+\emph{Weighted-sum selection.} Each candidate $a$ received a utility $u_{ak}\in[0,1]$ for each of five criteria $k$, and the score was $U_a=\sum_k w_k u_{ak}$ with $\sum_k w_k=1$ \citep{belton2002multiple}. The utilities were fixed functions of the candidate's own measure and of anchors chosen in advance, so that adding or removing a candidate cannot change the utility of another. Performance was the validation Macro-F1 scaled linearly between the majority-class baseline and a perfect score, robustness the retention of \cref{eq:retention} scaled between \RetentionFloorN{} and one, and cost the mean of two logarithmic utilities, $u=\operatorname{clip}\bigl((\log_{10}t_{\text{worst}}-\log_{10}t)/(\log_{10}t_{\text{worst}}-\log_{10}t_{\text{best}})\bigr)$ of the time $t$, for the fitting time between \AnchorFitLow{} and \AnchorFitHigh{} seconds and the prediction time per 1{,}000 rows between \AnchorPredLow{} and \AnchorPredHigh{} milliseconds. Interpretability and implementation complexity were ordinal rubrics assigned from the nature of each model family. The weights were \WeightPerformance{}, \WeightRobustness{}, \WeightInterpretability{}, \WeightCost{} and \WeightComplexity{} for performance, robustness, interpretability, cost and complexity. The candidate with the highest score was selected, unless the two highest scores differed by at most \SelectedTieMargin{}, in which case the one with the higher interpretability utility was selected.
+
+The sensitivity of the choice to the weights was studied in three ways. In the one-at-a-time analysis the weight $w_k$ of one criterion was varied from \SensGridLow{} to \SensGridHigh{} in steps of \SensGridStep{}, and the other weights were rescaled in proportion, $w_j'=w_j\,(1-w_k')/(1-w_k)$, so that they still summed to one; the rule was applied at every step. In the random analysis \SensDirichletDraws{} weight vectors were drawn from a Dirichlet distribution, once with concentration parameters equal to \SensConcentration{} times the baseline weights (local uncertainty) and once with all parameters equal to one (no preference), and the share of draws won by each candidate was recorded \citep{butler1997simulation}. Finally the ranking was recomputed with min--max normalisation of the five measures across the candidates present, to see whether the conclusion depends on the anchored scales.
+
+\emph{Freeze and final evaluation.} After the selection had been recorded, the finalized models, their settings, the selection rule and the selected model were frozen in a record that holds the SHA-256 digest of every file the final evaluation reads (\cref{sec:freeze}). Every frozen model was then evaluated once on the test set with the decision rule of its own \texttt{predict} method, without refitting and without any change of setting. The uncertainty of the test estimates was described with the bootstrap of the paragraph above, now over the test patients: a percentile interval of each model's Macro-F1 over resamples that are shared by all models, and paired intervals for the contrast fixed in advance and for the selected model against each other candidate. The test RMSE of the regressors of Question 3 received a percentile interval over resamples of the test sales. None of these results can change the selection.

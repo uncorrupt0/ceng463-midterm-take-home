@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Coefficients (USD per standard deviation of the predictor) of the members of each strongly correlated pair under ordinary least squares and under Ridge and Lasso at their cross-validated penalties, and the number of non-zero coefficients of each model.}
+\label{tab:q3-coefficients}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}lrrr}
+\toprule
+Pair (correlation) & Predictor & OLS & Ridge & Lasso \\
+\midrule
+Garage Cars / Garage Area (0.90) & Garage Cars & 2,158 & 2,202 & 1,346 \\
+ & Garage Area & 5,781 & 6,123 & 5,947 \\
+Year Built / Garage Yr Blt (0.82) & Year Built & 8,720 & 9,092 & 8,293 \\
+ & Garage Yr Blt & -109 & 239 & 267 \\
+Gr Liv Area / TotRms AbvGrd (0.81) & Gr Liv Area & 13,824 & 13,330 & 21,977 \\
+ & TotRms AbvGrd & 774 & 1,352 & 830 \\
+Total Bsmt SF / 1st Flr SF (0.79) & Total Bsmt SF & 7,032 & 7,411 & 5,105 \\
+ & 1st Flr SF & 4,228 & 4,656 & 0 \\
+Non-zero coefficients &  & 226 of 226 & 270 of 270 & 108 of 270 \\
+\bottomrule
+\end{tabular}
+\end{table}

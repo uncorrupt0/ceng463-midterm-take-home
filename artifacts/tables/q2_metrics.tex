@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Cross-validation (mean $\pm$ sample standard deviation over five folds, tuned configuration) and validation-set scores of the tuned models. PR-AUC is average precision; the majority-class baseline has a PR-AUC equal to the prevalence of deaths.}
+\label{tab:q2-metrics}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Evaluation & Accuracy & Macro-F1 & ROC-AUC & PR-AUC \\
+\midrule
+Dummy & cross-validation & 0.741 $\pm$ 0.000 & 0.426 $\pm$ 0.000 & 0.500 $\pm$ 0.000 & 0.259 $\pm$ 0.000 \\
+ & validation & 0.741 & 0.425 & 0.500 & 0.259 \\
+Logistic regression & cross-validation & 0.793 $\pm$ 0.012 & 0.758 $\pm$ 0.012 & 0.869 $\pm$ 0.003 & 0.718 $\pm$ 0.008 \\
+ & validation & 0.771 & 0.733 & 0.859 & 0.702 \\
+Naive Bayes & cross-validation & 0.780 $\pm$ 0.010 & 0.732 $\pm$ 0.011 & 0.835 $\pm$ 0.012 & 0.656 $\pm$ 0.030 \\
+ & validation & 0.772 & 0.726 & 0.833 & 0.660 \\
+k-NN & cross-validation & 0.796 $\pm$ 0.009 & 0.694 $\pm$ 0.017 & 0.784 $\pm$ 0.007 & 0.558 $\pm$ 0.018 \\
+ & validation & 0.776 & 0.658 & 0.778 & 0.537 \\
+\bottomrule
+\end{tabular}
+\end{table}

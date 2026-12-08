@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Three root-to-leaf paths of the small tree, chosen by rule among leaves with at least 50 training rows: the highest death share, the lowest, and the share closest to one half. Deaths are shares of the patients that reach the leaf; ordinal codes count an unrecorded value below the lowest level.}
+\label{tab:q4-paths}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.4cm}rrrr}
+\toprule
+Path & Conditions & \shortstack{Training\\patients} & \shortstack{Training\\death share} & \shortstack{Validation\\patients} & \shortstack{Validation\\death share} \\
+\midrule
+high risk & aps $>$ 51.5; sps $>$ 38.55; pafi $\leq$ 274.4 & 355 & 0.882 & 87 & 0.736 \\
+low risk & aps $\leq$ 51.5; scoma $\leq$ 31.5; sps $\leq$ 25.45 & 2{,}856 & 0.069 & 723 & 0.071 \\
+ambiguous & aps $>$ 51.5; sps $\leq$ 38.55; adlp not recorded & 675 & 0.545 & 177 & 0.599 \\
+\bottomrule
+\end{tabular}
+\end{table}

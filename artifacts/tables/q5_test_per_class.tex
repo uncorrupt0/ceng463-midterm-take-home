@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Class-wise precision, recall and F1 of the frozen candidates on the test set. ``Survived'' is the majority class and ``died'' the class of interest.}
+\label{tab:q5-test-per-class}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & \shortstack{Precision\\survived} & \shortstack{Recall\\survived} & \shortstack{F1\\survived} & \shortstack{Precision\\died} & \shortstack{Recall\\died} & \shortstack{F1\\died} \\
+\midrule
+Decision tree & 0.846 & 0.938 & 0.890 & 0.745 & 0.513 & 0.607 \\
+Logistic regression & 0.923 & 0.795 & 0.855 & 0.581 & 0.811 & 0.677 \\
+Naive Bayes & 0.893 & 0.807 & 0.847 & 0.566 & 0.722 & 0.635 \\
+Random forest & 0.895 & 0.850 & 0.872 & 0.625 & 0.714 & 0.667 \\
+Gradient boosting & 0.865 & 0.930 & 0.896 & 0.744 & 0.585 & 0.655 \\
+\bottomrule
+\end{tabular}
+\end{table}

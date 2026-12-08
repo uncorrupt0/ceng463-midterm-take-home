@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Audit of the Ames Housing data. Every statistic except the partition sizes and the count of large sales is computed on the training partition.}
+\label{tab:q3-audit}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{8cm}}
+\toprule
+Item & Value \\
+\midrule
+Observations (training / validation / test) & 1,875 / 469 / 586 \\
+Predictors & 79 (35 numeric, 44 categorical) \\
+Columns with empty cells (training), largest three & 16: Lot Frontage (15.7\%), Garage Yr Blt (5.7\%), Mas Vnr Area (0.8\%) \\
+Columns where the label NA marks an absent feature, largest three & 14: Pool QC (99.5\%), Misc Feature (96.2\%), Alley (92.8\%) \\
+Garage Yr Blt empty / no garage / both (training) & 106 / 106 / 106 \\
+Sale price, training (USD): mean / median / SD & 180,665 / 160,000 / 79,720 \\
+Sale price, training (USD): minimum / maximum & 34,900 / 745,000 \\
+Skewness of price / excess kurtosis / skewness of log price & 1.77 / 5.20 / 0.15 \\
+Houses identical on every predictor: groups / houses / groups split across partitions & 2 / 4 / 1 \\
+Sales above 4,000 sq ft (training / validation / test) & 3 / 0 / 2 \\
+Numeric predictors: rank of the standardised matrix / columns / condition number & 34 / 35 / 7.2e+15 \\
+\bottomrule
+\end{tabular}
+\end{table}

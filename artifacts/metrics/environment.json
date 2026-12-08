@@ -1,0 +1,12 @@
+{
+  "Operating system": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+  "Processor": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+  "Logical cores": "16",
+  "Memory (GiB)": "30.6",
+  "Python": "3.12.13",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2"
+}

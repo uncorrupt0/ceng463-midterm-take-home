@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Tree-based classifiers and the strongest non-tree reference of Question 2: cross-validation Macro-F1 (mean $\pm$ sample standard deviation over five folds), validation-set scores at the threshold 0.5, and single-thread fitting and prediction cost.}
+\label{tab:q4-comparison}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}rrrrrr}
+\toprule
+Model & \shortstack{CV\\Macro-F1} & \shortstack{Val.\\Macro-F1} & \shortstack{Val.\\accuracy} & \shortstack{Val.\\PR-AUC} & Fit (s) & \shortstack{Predict\\(ms per 1,000 rows)} \\
+\midrule
+Decision tree & 0.742 $\pm$ 0.016 & 0.726 & 0.811 & 0.627 & 0.05 & 2.8 \\
+Random forest & 0.766 $\pm$ 0.006 & 0.744 & 0.797 & 0.694 & 3.52 & 27.6 \\
+AdaBoost & 0.749 $\pm$ 0.017 & 0.732 & 0.810 & 0.684 & 6.02 & 27.4 \\
+Gradient boosting & 0.753 $\pm$ 0.016 & 0.747 & 0.819 & 0.700 & 3.33 & 5.1 \\
+Logistic regression (reference) & 0.758 $\pm$ 0.012 & 0.733 & 0.771 & 0.702 & 4.27 & 2.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

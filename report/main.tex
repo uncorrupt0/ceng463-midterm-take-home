@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{siunitx}
+\sisetup{group-separator={,}, group-minimum-digits=4}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+% Model names arrive from the generated macros in lower case; restore the proper noun.
+\newcommand{\modelname}[1]{\ifdefstring{#1}{naive bayes}{Naive Bayes}{#1}}
+\usepackage{caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage[section]{placeins} % floats are placed before the next section starts
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\floatpagefraction}{0.65}
+
+\graphicspath{{../artifacts/figures/}}
+\input{../artifacts/tables/results_macros.tex}
+\renewcommand{\bibsection}{\subsection{References}}
+
+\title{Evaluation Protocols, Model Comparison and Selection\\on Clinical and Housing Data\\[2pt]
+       \large CENG 463 Machine Learning --- Take-Home Midterm Examination}
+\author{Talha Karakaya \quad 320201027}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study examines how evaluation protocols shape conclusions about model performance, on a clinical classification task (death in hospital among \SupportN{} patients of the SUPPORT2 cohort) and a housing regression task (\AmesN{} sales in Ames, Iowa). The data were partitioned once into training, validation and test sets, models were tuned by five-fold cross-validation on the training set, and the test set was evaluated once, after the candidates and the selection rule had been frozen, apart from one disclosed probe of a housing price (Section~\ref{sec:limitations}). Random sampling deviated from the full-data prevalence by up to \DevValRandMax{} percentage points in the validation set, and a leaky feature-selection protocol raised the cross-validated Macro-F1 from \LeakAmpValidCV{} to \LeakAmpLeakyCV{} without any gain on held-out patients. Cross-validation did not separate the three best of the five candidates, and a paired bootstrap could not separate the random forest from logistic regression (\BootDelta{}, 95\,\% interval \BootLow{} to \BootHigh{}). A multi-criteria rule fixed in advance selected the decision tree, a choice sensitive to the weights because the candidates differ little in Macro-F1. On the test set the tree reached a Macro-F1 of \TestSelectedMacroF{} (95\,\% interval \TestSelectedLow{} to \TestSelectedHigh{}), fourth of five, behind gradient boosting (\TestGBMacroF{}).
+\end{abstract}
+
+\section{Introduction, research questions, and datasets}\label{sec:introduction}
+\input{sections/01_introduction}
+\section{Data audit, preprocessing, and leakage controls}\label{sec:data}
+\input{sections/02_data}
+\section{Methods and experimental design (Questions 1--5)}\label{sec:methods}
+\input{sections/03_methods}
+\section{Validation scheme, tuning grids, random seeds, and computing environment}\label{sec:validation}
+\input{sections/04_validation}
+\section{Results and interpretation}\label{sec:results}
+\input{sections/05_results}
+\section{Error analysis, robustness, uncertainty, and limitations}\label{sec:errors}
+\input{sections/06_errors}
+\section{Final model-selection rationale and test-set evaluation}\label{sec:selection}
+\input{sections/07_selection}
+\section{LLM Usage Disclosure}\label{sec:llm}
+\input{sections/08_llm_disclosure}
+\section{References and reproducibility appendix (commands, links, configurations)}\label{sec:reproducibility}
+\input{sections/09_reproducibility}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Full audit of the SUPPORT2 predictors}\label{app:audit}
+\input{../artifacts/tables/q1_audit.tex}
+\section{Cost-complexity pruning of the decision tree}\label{app:pruning}
+\Cref{fig:q4-pruning} shows the pruning path of an unpruned tree on each training fold and the size of the tree that each penalty of the fixed grid leaves on the whole training set. The penalties of the grid span the range from an unpruned tree to a tree with a handful of leaves.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{q4_pruning.pdf}
+\caption{Left: total leaf impurity of the pruned tree against the cost-complexity penalty on each of the five training folds (the tree uses the criterion and class weights of the tuned tree), with the penalties of the grid as dotted lines. Right: number of leaves of the tree fitted to the whole training set for each penalty of the grid.}\label{fig:q4-pruning}
+\end{figure}
+\end{document}

@@ -1,0 +1,19 @@
+Reported model performance is only as trustworthy as the protocol that produced it. A single score on one split cannot show whether preprocessing leaked information from held-out rows, whether tuning was confined to the training data, or whether a difference between two models exceeds the sampling noise of the evaluation set. This study therefore treats the evaluation protocol as its object of investigation. One clinical classification task and one housing regression task are studied under a protocol that was fixed before any model was compared, and every claim is tied to a table or figure produced by the accompanying code.
+
+\paragraph{Research questions.}
+Five questions structure the study, one for each examination question.
+\begin{description}
+  \item[RQ1] How much do ordinary random and stratified partitioning differ in the class proportions of the resulting partitions, and how much does a leaky preprocessing protocol inflate the estimated performance?
+  \item[RQ2] Under identical cross-validation, how do logistic regression, Naive Bayes and $k$-nearest neighbours compare with a majority-class baseline, and what kinds of errors do they make on the validation set?
+  \item[RQ3] On the housing data, how do regularisation and model complexity trade bias against variance, and which observations are fitted worst?
+  \item[RQ4] How do a single decision tree, a random forest, AdaBoost and gradient boosting differ in predictive performance, stability and cost, and do impurity-based and permutation-based importances agree?
+  \item[RQ5] Which candidate is preferable when predictive performance, stability, robustness to measurement noise and cost are weighed together, how uncertain is the difference between the two leading models, and does a single evaluation on the test set confirm the choice?
+\end{description}
+
+\paragraph{SUPPORT2.}
+The classification study uses SUPPORT2, the data of the Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatments \citep{support1995controlled,knaus1995support}, obtained from the UCI Machine Learning Repository \citep{harrell1995support2}. The file describes \SupportN{} seriously ill hospitalised adults at five United States medical centres. The target is death during the hospital stay, which occurred in \SupportPosN{} patients, a prevalence of \SupportPrev\%. After the removal of identifiers, outcomes and variables recorded after the baseline, \SupportPredictorsN{} predictors remain, \SupportNumericN{} numeric, \SupportBinaryN{} binary and \SupportCategoricalN{} categorical (\cref{tab:dataset-summary}). The removal rule is described in \cref{sec:data}.
+
+\paragraph{Ames Housing.}
+The regression study uses the Ames housing data \citep{decock2011ames}, which record \AmesN{} residential property sales in Ames, Iowa, between 2006 and 2010. The target is the sale price in US dollars, with a median of \$\AmesMedianPrice{} and a range from \$\AmesMinPrice{} to \$\AmesMaxPrice{}. Each sale is described by \AmesPredictorsN{} variables, \AmesNumericN{} numeric and \AmesTextN{} categorical. Their audit and analysis are reported together with the regression experiments.
+
+\input{../artifacts/tables/q1_dataset_summary.tex}

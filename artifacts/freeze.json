@@ -1,0 +1,224 @@
+{
+  "frozen_at": "2026-12-07T20:16:11+00:00",
+  "git_commit": "ff22f062b22a5793aef3a180626a4b3f6789495b",
+  "selected": "tree",
+  "selected_label": "Decision tree",
+  "rule": "highest weighted utility; if the two highest differ by at most 0.01, the candidate with the higher interpretability utility",
+  "weights": {
+    "complexity": 0.1,
+    "cost": 0.1,
+    "interpretability": 0.15,
+    "performance": 0.4,
+    "robustness": 0.25
+  },
+  "decision_threshold": 0.5,
+  "models": {
+    "classifier:logistic": {
+      "file": "artifacts/frozen/classifier_logistic.joblib",
+      "label": "Logistic regression",
+      "kind": "classifier",
+      "role": "candidate",
+      "parameters": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "l1_ratio": 1.0,
+        "max_iter": 5000,
+        "random_state": 42,
+        "solver": "saga"
+      },
+      "validation_macro_f1": 0.7331501831501832
+    },
+    "classifier:naive_bayes": {
+      "file": "artifacts/frozen/classifier_naive_bayes.joblib",
+      "label": "Naive Bayes",
+      "kind": "classifier",
+      "role": "candidate",
+      "parameters": {
+        "alpha": 2.0,
+        "min_categories": 21
+      },
+      "validation_macro_f1": 0.7261588279250923
+    },
+    "classifier:tree": {
+      "file": "artifacts/frozen/classifier_tree.joblib",
+      "label": "Decision tree",
+      "kind": "classifier",
+      "role": "candidate",
+      "parameters": {
+        "ccp_alpha": 0.001,
+        "max_depth": 6,
+        "random_state": 42
+      },
+      "validation_macro_f1": 0.7261367722532771
+    },
+    "classifier:forest": {
+      "file": "artifacts/frozen/classifier_forest.joblib",
+      "label": "Random forest",
+      "kind": "classifier",
+      "role": "candidate",
+      "parameters": {
+        "class_weight": "balanced",
+        "max_depth": 24,
+        "max_features": 0.3,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "validation_macro_f1": 0.7437906943586332
+    },
+    "classifier:gradient_boosting": {
+      "file": "artifacts/frozen/classifier_gradient_boosting.joblib",
+      "label": "Gradient boosting",
+      "kind": "classifier",
+      "role": "candidate",
+      "parameters": {
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "random_state": 42,
+        "subsample": 0.8
+      },
+      "validation_macro_f1": 0.7473118279569892
+    },
+    "classifier:dummy": {
+      "file": "artifacts/frozen/classifier_dummy.joblib",
+      "label": "Majority-class baseline",
+      "kind": "classifier",
+      "role": "majority-class baseline",
+      "parameters": {
+        "strategy": "most_frequent"
+      },
+      "validation_macro_f1": 0.42547318611987384
+    },
+    "classifier:knn": {
+      "file": "artifacts/frozen/classifier_knn.joblib",
+      "label": "k-NN",
+      "kind": "classifier",
+      "role": "pool member that did not meet the inclusion rule",
+      "parameters": {},
+      "validation_macro_f1": 0.6581071277106463
+    },
+    "classifier:adaboost": {
+      "file": "artifacts/frozen/classifier_adaboost.joblib",
+      "label": "AdaBoost",
+      "kind": "classifier",
+      "role": "pool member that did not meet the inclusion rule",
+      "parameters": {
+        "estimator__max_depth": 3,
+        "estimator__random_state": 42,
+        "learning_rate": 0.5,
+        "n_estimators": 400,
+        "random_state": 42
+      },
+      "validation_macro_f1": 0.7324022853838998
+    },
+    "regressor:dummy_mean": {
+      "file": "artifacts/frozen/regressor_dummy_mean.joblib",
+      "label": "Dummy (mean)",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {},
+      "validation_rmse": 83631.52207448095
+    },
+    "regressor:dummy_median": {
+      "file": "artifacts/frozen/regressor_dummy_median.joblib",
+      "label": "Dummy (median)",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {
+        "strategy": "median"
+      },
+      "validation_rmse": 86447.82615021664
+    },
+    "regressor:ols": {
+      "file": "artifacts/frozen/regressor_ols.joblib",
+      "label": "OLS",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {},
+      "validation_rmse": 25256.081806690832
+    },
+    "regressor:ridge": {
+      "file": "artifacts/frozen/regressor_ridge.joblib",
+      "label": "Ridge",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {
+        "alpha": 15.97312280060254
+      },
+      "validation_rmse": 24488.815365829403
+    },
+    "regressor:lasso": {
+      "file": "artifacts/frozen/regressor_lasso.joblib",
+      "label": "Lasso",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {
+        "alpha": 123.69915256285137,
+        "max_iter": 20000,
+        "random_state": 42
+      },
+      "validation_rmse": 24521.77843811614
+    },
+    "regressor:tree": {
+      "file": "artifacts/frozen/regressor_tree.joblib",
+      "label": "Decision tree",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "random_state": 42
+      },
+      "validation_rmse": 36817.06087897463
+    },
+    "regressor:forest": {
+      "file": "artifacts/frozen/regressor_forest.joblib",
+      "label": "Random forest",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {
+        "max_features": 0.5,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "validation_rmse": 25321.3309347948
+    },
+    "regressor:ridge_log": {
+      "file": "artifacts/frozen/regressor_ridge_log.joblib",
+      "label": "Ridge, log target",
+      "kind": "regressor",
+      "role": "Ames regressor",
+      "parameters": {
+        "alpha": 5.355666917706902
+      },
+      "validation_rmse": 22099.73805891075
+    }
+  },
+  "sha256": {
+    "artifacts/frozen/classifier_adaboost.joblib": "1fe47c74741fabf31ed533d4617af1116a9cad5a97f12548bfde490f633e3236",
+    "artifacts/frozen/classifier_dummy.joblib": "08467e6660e1394bc3d8f1d640f8410c95e67f111d5c13fa87907fad04d41994",
+    "artifacts/frozen/classifier_forest.joblib": "0aefa8037873c9d38631c25b8db867e9c5ad3b5580785368d77e94bf6c8211da",
+    "artifacts/frozen/classifier_gradient_boosting.joblib": "f537b24dd33b17cd5f77902a6ed395988b2a72ffc183a351d87a2cb2324b6097",
+    "artifacts/frozen/classifier_knn.joblib": "dfa21445da59be586f66b56b7a91b9c5e8a9599d8140596c33f0dc94e1498127",
+    "artifacts/frozen/classifier_logistic.joblib": "3f6da120d880b90fd71083a8fd89b2cf186a9a0155ef3fae3ffbe821f38b03aa",
+    "artifacts/frozen/classifier_naive_bayes.joblib": "dbf8f51e7a171f1bc6978802100e9cd327f676fc285d1d4ba3f14febcec4c37b",
+    "artifacts/frozen/classifier_tree.joblib": "8bef42948248471f4d8dc0963f070d949755c3e22e8696783287355bb1773b92",
+    "artifacts/frozen/regressor_dummy_mean.joblib": "a5775e1619a785ffd55c31dc1972ac700646da7e0beaa320acf0ba85b18c59c8",
+    "artifacts/frozen/regressor_dummy_median.joblib": "600458e139e2044a5afaa09f3fc69f165e929f80cebf170de86213055e86a517",
+    "artifacts/frozen/regressor_forest.joblib": "7e172524879b699261d7c4de60270a929b87b0b34b5ebabcda811c5f0fe1bb01",
+    "artifacts/frozen/regressor_lasso.joblib": "9fd95b055595996be4e60c0bca79ba6d8de3f65b7bf4705f98273885e9be5ae6",
+    "artifacts/frozen/regressor_ols.joblib": "fa35cd724ebabb408fed8426627564a8de57880e721270b62a3ee85ca7b9c31b",
+    "artifacts/frozen/regressor_ridge.joblib": "7754894ebc171127dda0d3654174282cea1031cd3ff38e11d601e4f66d300efd",
+    "artifacts/frozen/regressor_ridge_log.joblib": "b66f6c88012a4e3dc53e7393a7fd4aeeb0a2d7c3c16c066c8ff213ecdbce370c",
+    "artifacts/frozen/regressor_tree.joblib": "a82ac2dfcf84734b82baa1ff720c10fb108277b5509cc14f99141d1e77882508",
+    "artifacts/frozen/selection.json": "79767b18b9686fbbb4ebbdf411f36815c614f6ccc125e954e39497d90891a60e",
+    "data/raw/AmesHousing.txt": "6cfe6cb525ba437de428653a1040e2aed7d696640bf75203786a6d7a0e67cfcc",
+    "data/raw/SHA256SUMS": "6ee445db21b9246870f9fc53b6609b6bc9145f77c7cb40425fb070f3d9700722",
+    "data/raw/support2.csv": "9da794bbd5c3a6a816e677cc17535e58c122d9ef4cbefd404489330a9f9cd2de",
+    "data/splits/ames_splits.json": "af490e55d8c0bab70a2a59b4e68c1be922c5a79619bf4b230c1e7644254aac2e",
+    "data/splits/support2_splits.json": "c03c63d782a9d3a48d5e908987c868f65ee8dac55533e2c8b6bad830955ba2f3",
+    "requirements.txt": "d3c43edcb92eea1e1b2b0528deee8b03db6b0667cf63d946699952076d308701",
+    "uv.lock": "fead4de8b96f990e8c49ce86565cb1a7715c1be0905808004b6c9ebe8ea5a119"
+  }
+}

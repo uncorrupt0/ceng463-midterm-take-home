@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Paired bootstrap of the difference in validation Macro-F1 (first model minus second): 10{,}000 resamples of the 1{,}457 validation patients drawn with replacement, both models scored on each resample; 95\% intervals. The last two columns count the patients classified correctly by only one of the two models.}
+\label{tab:q5-bootstrap}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}rrrrrr}
+\toprule
+Contrast & Difference & \shortstack{Percentile\\interval} & \shortstack{BCa\\interval} & \shortstack{Share\\above zero} & \shortstack{Only first\\right} & \shortstack{Only second\\right} \\
+\midrule
+Random forest $-$ Logistic regression & +0.011 & [-0.008, +0.028] & [-0.008, +0.028] & 0.877 & 87 & 49 \\
+\bottomrule
+\end{tabular}
+\end{table}

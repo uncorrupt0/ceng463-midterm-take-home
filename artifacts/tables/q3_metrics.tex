@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Cross-validation RMSE (mean $\pm$ sample standard deviation over five folds) of the selected setting, and validation-set MAE, RMSE and R$^2$. Errors are in USD; the last row fits the Ridge pipeline to the logarithm of the price and back-transforms its predictions to USD.}
+\label{tab:q3-metrics}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Selected setting & CV RMSE & Val. MAE & Val. RMSE & Val. R2 \\
+\midrule
+Dummy (mean) & training mean & 79,662 $\pm$ 4,536 & 60,087 & 83,632 & -0.000 \\
+Dummy (median) & training median & 82,125 $\pm$ 5,504 & 58,195 & 86,448 & -0.069 \\
+OLS & none & 28,930 $\pm$ 4,916 & 16,533 & 25,256 & 0.909 \\
+Ridge & alpha = 15.97 & 28,084 $\pm$ 5,191 & 16,101 & 24,489 & 0.914 \\
+Lasso & alpha = 123.7 & 27,776 $\pm$ 5,032 & 16,248 & 24,522 & 0.914 \\
+Decision tree & depth 10, leaf 10 & 35,976 $\pm$ 3,286 & 23,768 & 36,817 & 0.806 \\
+Random forest & 200 trees, features 0.5, leaf 1 & 25,681 $\pm$ 3,339 & 15,871 & 25,321 & 0.908 \\
+Ridge, log target & alpha = 5.356 & 33,261 $\pm$ 19,350 & 14,464 & 22,100 & 0.930 \\
+\bottomrule
+\end{tabular}
+\end{table}

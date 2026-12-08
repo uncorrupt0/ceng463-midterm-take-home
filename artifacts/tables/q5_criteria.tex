@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Selection criteria, measures, utility scales and weights, fixed before any robustness or selection result was computed. Utilities lie between 0 and 1; higher is better.}
+\label{tab:q5-criteria}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.0cm}r}
+\toprule
+Criterion & Measure & Utility & Weight \\
+\midrule
+Predictive performance & Validation Macro-F1 & Linear between the majority-class baseline and a perfect score & 0.40 \\
+Robustness & Retention under noise & Linear from 0.5 (zero) to 1 & 0.25 \\
+Interpretability & Ordinal rubric & Fixed levels per model family & 0.15 \\
+Training and inference cost & Fit time, prediction time per 1,000 rows & Mean of two logarithmic utilities; fit 0.01--100 s, prediction 0.1--1000 ms & 0.10 \\
+Implementation complexity & Ordinal rubric & Fixed levels per model family & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}

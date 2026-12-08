@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Search spaces of the tree-based classifiers. Every setting is evaluated by the same five-fold stratified cross-validation as in Question 2. Gradient boosting has no class-weight argument and is therefore searched without one.}
+\label{tab:q4-grids}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{10.2cm}r}
+\toprule
+Model & Hyperparameters searched & Settings \\
+\midrule
+Decision tree & criterion in \{gini, entropy\}; max depth in \{2, 3, 4, 5, 6, 8, 10, 14, unlimited\}; min samples per leaf in \{1, 5, 10, 20, 40, 80\}; cost-complexity penalty in \{0, 0.0001, 0.0003, 0.001, 0.003, 0.01\}; class weight in \{none, balanced\} & 1{,}296 \\
+Random forest & 300 trees; max features in \{sqrt, log2, 0.3, 0.5, 1.0\}; max depth in \{4, 6, 8, 12, 16, 24, unlimited\}; min samples per leaf in \{1, 5, 15\}; class weight in \{none, balanced\} & 210 \\
+AdaBoost (SAMME) & weak learner: tree of depth in \{1, 2, 3\} with class weight in \{none, balanced\}; rounds in \{50, 100, 200, 400\}; learning rate in \{0.05, 0.1, 0.5, 1\} & 96 \\
+Gradient boosting & rounds in \{100, 300, 600\}; learning rate in \{0.01, 0.05, 0.1, 0.2\}; max depth in \{2, 3, 5\}; subsample in \{0.8, 1\}; no class weight & 72 \\
+\bottomrule
+\end{tabular}
+\end{table}

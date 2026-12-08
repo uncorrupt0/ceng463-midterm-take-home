@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Selected hyperparameters and five-fold cross-validation scores (mean $\pm$ sample standard deviation over folds) of the configuration with the highest Macro-F1. Seconds are the wall-clock time of the whole search.}
+\label{tab:q4-selected}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.8cm}rrrr}
+\toprule
+Model & Selected hyperparameters & CV Macro-F1 & CV PR-AUC & Settings & Seconds \\
+\midrule
+Decision tree & gini, depth 6, min leaf 1, penalty 0.001, weights none & 0.742 $\pm$ 0.016 & 0.645 $\pm$ 0.017 & 1{,}296 & 134 \\
+Random forest & max features 0.3, depth 24, min leaf 1, weights balanced & 0.766 $\pm$ 0.006 & 0.698 $\pm$ 0.012 & 210 & 300 \\
+AdaBoost & tree depth 3, weights none, 400 rounds, learning rate 0.5 & 0.749 $\pm$ 0.017 & 0.703 $\pm$ 0.017 & 96 & 74 \\
+Gradient boosting & 300 rounds, learning rate 0.05, depth 3, subsample 0.8 & 0.753 $\pm$ 0.016 & 0.713 $\pm$ 0.009 & 72 & 144 \\
+\bottomrule
+\end{tabular}
+\end{table}

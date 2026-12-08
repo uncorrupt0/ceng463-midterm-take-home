@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Absolute deviation of the positive share from the full-data prevalence, in percentage points, over 1,000 seeds. Cross-validation folds are the held-out fifth of each training set.}
+\label{tab:stratification}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Partition & Sampling & Median & 95th percentile & Maximum \\
+\midrule
+Training set & Stratified & 0.006 & 0.006 & 0.006 \\
+Training set & Random & 0.217 & 0.664 & 1.173 \\
+Validation set & Stratified & 0.024 & 0.024 & 0.024 \\
+Validation set & Random & 0.662 & 2.014 & 3.751 \\
+Test set & Stratified & 0.000 & 0.000 & 0.000 \\
+Test set & Random & 0.604 & 1.812 & 3.130 \\
+Cross-validation fold & Stratified & 0.003 & 0.019 & 0.019 \\
+Cross-validation fold & Random & 0.838 & 2.401 & 5.508 \\
+\bottomrule
+\end{tabular}
+\end{table}

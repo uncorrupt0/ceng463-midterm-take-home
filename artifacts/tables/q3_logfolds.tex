@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Cross-validation RMSE (USD) of Ridge with and without the log-transformed response in each fold, with the number of sales above 4,000 sq ft held out in that fold.}
+\label{tab:q3-logfolds}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrr}
+\toprule
+Fold & Large sales in fold & Ridge RMSE & Ridge, log target, RMSE & Largest error (order) \\
+\midrule
+1 & 1 & 30,509 & 36,631 & 619,241 (2182) \\
+2 & 1 & 26,729 & 23,167 & 141,108 (2257) \\
+3 & 0 & 21,581 & 19,549 & 95,067 (1697) \\
+4 & 1 & 35,437 & 65,702 & 1,199,671 (2181) \\
+5 & 0 & 26,162 & 21,258 & 100,227 (1321) \\
+\bottomrule
+\end{tabular}
+\end{table}

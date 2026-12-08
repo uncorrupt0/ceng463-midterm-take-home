@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{The other finalized classifiers on the test set: the majority-class baseline and the two models that did not meet the inclusion rule for the candidate set. They played no part in the selection and are shown for completeness.}
+\label{tab:q5-test-others}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & \shortstack{Validation\\Macro-F1} & \shortstack{Test\\Macro-F1} & \shortstack{95\% interval\\of test Macro-F1} & \shortstack{Test\\accuracy} & \shortstack{Test\\PR-AUC} \\
+\midrule
+Majority-class baseline & 0.425 & 0.426 & [0.419, 0.432] & 0.741 & 0.259 \\
+k-NN & 0.658 & 0.710 & [0.684, 0.734] & 0.804 & 0.587 \\
+AdaBoost & 0.732 & 0.767 & [0.742, 0.789] & 0.834 & 0.737 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,33 @@
+# Environments and caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# LaTeX build products
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# Raw data is downloaded on first use and verified against SHA256SUMS
+data/raw/*
+!data/raw/SHA256SUMS
+
+# Large fitted objects can be regenerated with scripts/run_all.py
+artifacts/models/
+
+# Local assistant configuration and planning files are never part of the repository
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.claudeignore
+.mcp.json
+AGENTS.md
+plan.md

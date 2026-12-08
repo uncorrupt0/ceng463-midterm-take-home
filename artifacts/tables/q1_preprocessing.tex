@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Preprocessing by model family. All statistics are fitted on training rows only. Binary predictors pass through unchanged except for the Gaussian Naive Bayes model, which uses the numeric variables only.}
+\label{tab:preprocessing}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+Model family & Numeric variables & Categorical variables & Reason \\
+\midrule
+Logistic regression & Median imputation with missing-value indicators, then standardisation & Explicit missing level, then one-hot encoding; rare and unseen categories share one level & Penalties act on coefficients, which are comparable only on a common scale \\
+k-nearest neighbours & As for logistic regression; standard or robust scaling chosen by cross-validation & As for logistic regression & Distances depend on scale, and heavy-tailed laboratory values can dominate them \\
+Naive Bayes, categorical & Median imputation with indicators, then five training-quantile bins & Explicit missing level, then integer codes; unseen categories receive a reserved code & The categorical likelihood needs integer codes; binning represents skewed densities \\
+Naive Bayes, Gaussian & Median imputation, then Yeo--Johnson power transform & Not used & The model assumes a normal density per class; one-hot columns violate it \\
+Trees and ensembles & Median imputation with missing-value indicators, no scaling & Nominal: one-hot encoding. Ordinal: integer codes in their natural order & Splits are invariant to monotone rescaling; integer codes keep the order \\
+\bottomrule
+\end{tabular}
+\end{table}

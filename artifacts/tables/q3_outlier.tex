@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Outlier sensitivity: the best linear model refitted without the training sales above 4,000 sq ft, with the penalty unchanged. The validation partition contains none of these sales. The main analysis keeps all rows.}
+\label{tab:q3-outlier}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Model & Training rows & Val. RMSE & Val. MAE & Val. R2 \\
+\midrule
+Lasso, all training rows & 1,875 & 24,522 & 16,248 & 0.914 \\
+Lasso, large sales removed & 1,872 (without 3 large sales) & 23,272 & 15,689 & 0.923 \\
+\bottomrule
+\end{tabular}
+\end{table}

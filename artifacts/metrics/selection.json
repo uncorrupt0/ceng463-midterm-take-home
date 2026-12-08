@@ -1,0 +1,129 @@
+{
+  "bootstrap": {
+    "pair": [
+      "forest",
+      "logistic"
+    ],
+    "resamples": 10000,
+    "sampling_unit": "one validation patient",
+    "seed": 42
+  },
+  "candidates": [
+    "logistic",
+    "naive_bayes",
+    "tree",
+    "forest",
+    "gradient_boosting"
+  ],
+  "decision_threshold": 0.5,
+  "dummy_validation_macro_f1": 0.42547318611987384,
+  "highest_score": "tree",
+  "measures": {
+    "forest": {
+      "fit_s": 3.5153526720005175,
+      "macro_f1": 0.7437906943586332,
+      "predict_ms": 27.610457790757025,
+      "retention": 0.9650368393808241
+    },
+    "gradient_boosting": {
+      "fit_s": 3.329213589498977,
+      "macro_f1": 0.7473118279569892,
+      "predict_ms": 5.124856211473896,
+      "retention": 0.9593757887862728
+    },
+    "logistic": {
+      "fit_s": 4.2708400589999655,
+      "macro_f1": 0.7331501831501832,
+      "predict_ms": 2.33744543630872,
+      "retention": 0.9615755064911194
+    },
+    "naive_bayes": {
+      "fit_s": 0.02347045350143162,
+      "macro_f1": 0.7261588279250923,
+      "predict_ms": 3.3579677418854716,
+      "retention": 0.9780110781405971
+    },
+    "tree": {
+      "fit_s": 0.04948010799853364,
+      "macro_f1": 0.7261367722532771,
+      "predict_ms": 2.753285174394284,
+      "retention": 0.9610655774772889
+    }
+  },
+  "robustness": {
+    "clipping": "training-set range",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+    ],
+    "severities": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      1.5
+    ]
+  },
+  "rule": "highest weighted utility; if the two highest differ by at most 0.01, the candidate with the higher interpretability utility",
+  "scores": {
+    "forest": 0.6068010337360856,
+    "gradient_boosting": 0.5908597496675321,
+    "logistic": 0.7350095225905313,
+    "naive_bayes": 0.7346429611387513,
+    "tree": 0.7481838071681903
+  },
+  "selected": "tree",
+  "selected_label": "Decision tree",
+  "utilities": {
+    "forest": {
+      "complexity": 0.7,
+      "cost": 0.37661968639086474,
+      "interpretability": 0.3,
+      "performance": 0.5540516135164679,
+      "robustness": 0.9300736787616481
+    },
+    "gradient_boosting": {
+      "complexity": 0.6,
+      "cost": 0.47099708205370217,
+      "interpretability": 0.2,
+      "performance": 0.5601803676725633,
+      "robustness": 0.9187515775725457
+    },
+    "logistic": {
+      "complexity": 0.9,
+      "cost": 0.5000931513251737,
+      "interpretability": 1.0,
+      "performance": 0.5355311355311356,
+      "robustness": 0.9231510129822389
+    },
+    "naive_bayes": {
+      "complexity": 0.9,
+      "cost": 0.7629252498731772,
+      "interpretability": 0.8,
+      "performance": 0.5233622427028375,
+      "robustness": 0.9560221562811941
+    },
+    "tree": {
+      "complexity": 1.0,
+      "cost": 0.7332147706116949,
+      "interpretability": 0.9,
+      "performance": 0.5233238534209408,
+      "robustness": 0.9221311549545779
+    }
+  },
+  "weights": {
+    "complexity": 0.1,
+    "cost": 0.1,
+    "interpretability": 0.15,
+    "performance": 0.4,
+    "robustness": 0.25
+  }
+}

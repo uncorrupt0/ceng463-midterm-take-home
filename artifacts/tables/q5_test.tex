@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Single evaluation of the five frozen candidates on the SUPPORT2 test set (1{,}821 patients), in the order of their pre-registered weighted score. Labels come from each model's own decision rule. The interval is the percentile interval of the test Macro-F1 over 10{,}000 bootstrap resamples of the test patients, with the same resamples for every model. The validation Macro-F1 is that of the selection.}
+\label{tab:q5-test}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Selected & \shortstack{Validation\\Macro-F1} & \shortstack{Test\\Macro-F1} & \shortstack{95\% interval\\of test Macro-F1} & \shortstack{Test\\accuracy} & \shortstack{Test\\ROC-AUC} & \shortstack{Test\\PR-AUC} \\
+\midrule
+Decision tree & yes & 0.726 & 0.749 & [0.724, 0.772] & 0.828 & 0.854 & 0.671 \\
+Logistic regression & -- & 0.733 & 0.766 & [0.744, 0.786] & 0.800 & 0.890 & 0.758 \\
+Naive Bayes & -- & 0.726 & 0.741 & [0.719, 0.763] & 0.785 & 0.856 & 0.665 \\
+Random forest & -- & 0.744 & 0.769 & [0.747, 0.791] & 0.815 & 0.883 & 0.730 \\
+Gradient boosting & -- & 0.747 & 0.775 & [0.752, 0.798] & 0.840 & 0.887 & 0.745 \\
+\bottomrule
+\end{tabular}
+\end{table}

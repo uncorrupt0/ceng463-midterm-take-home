@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Summary of the two datasets. The SUPPORT2 predictor count excludes identifiers, outcomes and post-baseline variables (Section~\ref{sec:data}).}
+\label{tab:dataset-summary}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+Property & SUPPORT2 & Ames Housing \\
+\midrule
+Domain & Seriously ill hospitalised adults, five US medical centres, 1989--1994 & Residential property sales, Ames, Iowa, 2006--2010 \\
+Unit of observation & One patient & One house sale \\
+Task and target & Classification: death during the hospital stay & Regression: sale price in US dollars \\
+Observations & 9{,}105 & 2{,}930 \\
+Predictors used & 32 (24 numeric, 2 binary, 6 categorical) & 79 (35 numeric, 44 categorical) \\
+Target distribution & 25.9\% deaths & median \$160{,}000, range \$12{,}789--\$755{,}000 \\
+Empty predictor cells & 13.0\% & 0.3\% \\
+Source & \citet{knaus1995support}, \citet{harrell1995support2} & \citet{decock2011ames} \\
+\bottomrule
+\end{tabular}
+\end{table}

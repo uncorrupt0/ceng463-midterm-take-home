@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Pairs of numeric predictors with an absolute Pearson correlation above 0.75 in the training partition, with the variance inflation factor (VIF) of each member computed from the median-imputed, standardised numeric predictors.}
+\label{tab:q3-correlated}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrr}
+\toprule
+First predictor & Second predictor & Correlation & VIF (first) & VIF (second) \\
+\midrule
+Garage Cars & Garage Area & 0.896 & 6.2 & 5.9 \\
+Year Built & Garage Yr Blt & 0.819 & 4.8 & 3.1 \\
+Gr Liv Area & TotRms AbvGrd & 0.810 & $\infty$ & 4.3 \\
+Total Bsmt SF & 1st Flr SF & 0.787 & 14,776.2 & $\infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}

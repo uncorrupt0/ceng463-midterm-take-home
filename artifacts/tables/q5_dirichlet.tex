@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Share of 10{,}000 random weight vectors under which each candidate is selected: weights drawn around the baseline weights (Dirichlet with concentration 20 times the weights) and with no preference (flat Dirichlet).}
+\label{tab:q5-dirichlet}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrr}
+\toprule
+Model & Local weights & No preference \\
+\midrule
+Logistic regression & 0.416 & 0.222 \\
+Naive Bayes & 0.007 & 0.055 \\
+Decision tree & 0.577 & 0.723 \\
+Random forest & 0.000 & 0.000 \\
+Gradient boosting & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

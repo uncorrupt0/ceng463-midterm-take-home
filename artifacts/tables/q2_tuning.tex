@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Selected hyperparameters and five-fold cross-validation scores (mean $\pm$ sample standard deviation over folds) of the configuration with the highest Macro-F1. PR-AUC is average precision. Seconds are the wall-clock time of the whole search.}
+\label{tab:q2-tuning}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.6cm}rrrr}
+\toprule
+Model & Selected hyperparameters & CV Macro-F1 & CV PR-AUC & Settings & Seconds \\
+\midrule
+Dummy & majority class & 0.426 $\pm$ 0.000 & 0.259 $\pm$ 0.000 & 1 & 1 \\
+Logistic regression & C = 0.1, l1 ratio = 1, class weight balanced & 0.758 $\pm$ 0.012 & 0.718 $\pm$ 0.008 & 36 & 57 \\
+Naive Bayes & categorical, 10 bins, alpha = 2 & 0.732 $\pm$ 0.011 & 0.656 $\pm$ 0.030 & 19 & 10 \\
+k-NN & k = 5, uniform weights, p = 2, standard scaler & 0.694 $\pm$ 0.017 & 0.558 $\pm$ 0.018 & 56 & 36 \\
+\bottomrule
+\end{tabular}
+\end{table}

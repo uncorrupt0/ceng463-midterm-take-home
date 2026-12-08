@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Per-class precision, recall and F1 on the validation set at the probability threshold 0.5. Precision is set to zero where a class is never predicted.}
+\label{tab:q2-per-class}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+Dummy & survived & 0.741 & 1.000 & 0.851 & 1{,}079 \\
+ & died & 0.000 & 0.000 & 0.000 & 378 \\
+Logistic regression & survived & 0.903 & 0.774 & 0.833 & 1{,}079 \\
+ & died & 0.541 & 0.762 & 0.633 & 378 \\
+Naive Bayes & survived & 0.883 & 0.798 & 0.838 & 1{,}079 \\
+ & died & 0.548 & 0.698 & 0.614 & 378 \\
+k-NN & survived & 0.805 & 0.919 & 0.859 & 1{,}079 \\
+ & died & 0.613 & 0.365 & 0.458 & 378 \\
+\bottomrule
+\end{tabular}
+\end{table}

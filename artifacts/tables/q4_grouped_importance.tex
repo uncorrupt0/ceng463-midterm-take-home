@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Permutation importance of correlated predictors in the tuned forest, on the validation set (decrease in Macro-F1). Individual importances shuffle one predictor at a time; shuffled together uses one common permutation of the patients for the whole group (mean $\pm$ sample standard deviation over 30 repeats).}
+\label{tab:q4-grouped-importance}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.4cm}rr}
+\toprule
+Group & Predictors & Individual importances & Sum & Shuffled together \\
+\midrule
+Severity scores & sps, aps, scoma & 0.0267, 0.0455, 0.0171 & 0.0893 & 0.1583 $\pm$ 0.0126 \\
+Disease coding & dzgroup, dzclass & 0.0026, 0.0019 & 0.0045 & 0.0147 $\pm$ 0.0057 \\
+Kidney function & bun, crea & -0.0012, 0.0035 & 0.0023 & 0.0011 $\pm$ 0.0028 \\
+\bottomrule
+\end{tabular}
+\end{table}

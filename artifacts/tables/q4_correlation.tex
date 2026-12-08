@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Agreement among the trees of the tuned forest on the validation set, by the number of features considered at each split. $\bar\rho$ is the mean pairwise correlation of the trees' predicted probabilities across patients and $\bar\sigma^2$ their mean variance; Formula is $\bar\rho\bar\sigma^2 + (1-\bar\rho)\bar\sigma^2/B$ with $B$ trees and Observed is the variance of the forest's predicted probabilities. Brier scores are mean squared errors of one tree and of the forest.}
+\label{tab:q4-correlation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Max features & Features per split & $\bar\rho$ & $\bar\sigma^2$ & Formula & Observed & Tree Brier & Forest Brier & CV Macro-F1 \\
+\midrule
+sqrt & 7 & 0.305 & 0.2219 & 0.0683 & 0.0683 & 0.288 & 0.134 & 0.761 \\
+log2 & 5 & 0.289 & 0.2217 & 0.0647 & 0.0647 & 0.291 & 0.134 & 0.763 \\
+0.3 & 18 & 0.339 & 0.2223 & 0.0759 & 0.0759 & 0.283 & 0.136 & 0.766 \\
+0.5 & 31 & 0.350 & 0.2230 & 0.0786 & 0.0786 & 0.282 & 0.138 & 0.763 \\
+1.0 & 62 & 0.363 & 0.2235 & 0.0816 & 0.0816 & 0.284 & 0.142 & 0.754 \\
+\bottomrule
+\end{tabular}
+\end{table}

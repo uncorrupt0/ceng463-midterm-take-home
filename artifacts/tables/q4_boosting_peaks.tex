@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Cross-validated Macro-F1 of the two boosting methods along the learning curves of \cref{fig:q4-boosting}: the number of rounds at which the mean over folds is highest, that value, and the scores after the last round.}
+\label{tab:q4-boosting-peaks}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Learning rate & \shortstack{Rounds at\\best CV} & \shortstack{Best CV\\Macro-F1} & \shortstack{CV at last\\round} & \shortstack{Training at\\last round} \\
+\midrule
+AdaBoost & 0.05 & 314 & 0.742 & 0.741 & 0.762 \\
+AdaBoost & 0.5 & 395 & 0.750 & 0.749 & 0.785 \\
+AdaBoost & 1 & 263 & 0.744 & 0.735 & 0.869 \\
+Gradient boosting & 0.01 & 598 & 0.750 & 0.750 & 0.792 \\
+Gradient boosting & 0.05 & 246 & 0.755 & 0.748 & 0.890 \\
+Gradient boosting & 0.2 & 81 & 0.751 & 0.733 & 0.995 \\
+\bottomrule
+\end{tabular}
+\end{table}

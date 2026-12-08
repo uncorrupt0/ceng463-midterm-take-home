@@ -1,0 +1,23 @@
+% Experimental protocol (Question 1e). The sizes come from the generated result macros.
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, align=center, font=\small, inner sep=4pt},
+    part/.style={box, text width=4.3cm, minimum height=2.3cm},
+    arrow/.style={-{Stealth[length=2mm]}}]
+  \node[box] (data) at (0,0) {SUPPORT2\\$n=\SupportN$};
+  \node[box, below=7mm of data] (rules) {Fixed column rules\\[2pt]\footnotesize identifiers, post-baseline and\\\footnotesize prognostic variables removed};
+  \node[box, below=7mm of rules] (split) {Stratified split\\seed 42};
+  \node[part] (train) at (-4.9,-6.4) {Training set\\$n=\SplitTrainN$\\[2pt]\footnotesize five-fold stratified cross-validation:\\\footnotesize preprocessing fitted per fold,\\\footnotesize hyperparameter tuning};
+  \node[part] (val) at (0,-6.4) {Validation set\\$n=\SplitValN$\\[2pt]\footnotesize error analysis, importance,\\\footnotesize robustness, bootstrap,\\\footnotesize selection criteria};
+  \node[part] (test) at (4.9,-6.4) {Test set\\$n=\SplitTestN$\\[2pt]\footnotesize single final evaluation\\\footnotesize of the frozen candidates};
+  \node[box, below=9mm of val] (freeze) {Freeze models and\\selection rule};
+  \node[box, dashed, text width=4.3cm] (leaky) at (-4.9,-3.4) {\footnotesize Leaky protocol (invalid; demonstration only), excluded from selection};
+  \draw[arrow] (data) -- (rules);
+  \draw[arrow] (rules) -- (split);
+  \draw[arrow] (split) -- (train);
+  \draw[arrow] (split) -- (val);
+  \draw[arrow] (split) -- (test);
+  \draw[arrow, dashed] (train.north) -- (leaky.south);
+  \draw[arrow] (train.south) |- (freeze.west);
+  \draw[arrow] (val.south) -- (freeze.north);
+  \draw[arrow, dashed] (freeze.east) -| (test.south);
+\end{tikzpicture}

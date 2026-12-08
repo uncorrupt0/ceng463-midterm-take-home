@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Classification search spaces. Every setting is evaluated by the same five-fold stratified cross-validation on the training set.}
+\label{tab:q2-grids}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.2cm}r}
+\toprule
+Model & Representation & Hyperparameters searched & Settings \\
+\midrule
+Dummy & none (predicts the majority class) & -- & 1 \\
+Logistic regression & standardised numerics, one-hot categoricals & C in \{0.001, 0.01, 0.1, 1, 10, 100\}; l1 ratio in \{0, 0.5, 1\}; class weight in \{none, balanced\} & 36 \\
+Naive Bayes & categorical (binned) or Gaussian (Yeo-Johnson) & categorical: bins in \{5, 10, 15\} and alpha in \{0.1, 0.5, 1, 2, 5\}; Gaussian: variance smoothing in \{1e-09, 1e-06, 0.001, 0.1\} & 19 \\
+k-NN & standardised numerics, one-hot categoricals & k in \{3, 5, 9, 15, 25, 41, 65\}; weights in \{uniform, distance\}; Minkowski p in \{1, 2\}; scaler in \{standard, robust\} & 56 \\
+\bottomrule
+\end{tabular}
+\end{table}

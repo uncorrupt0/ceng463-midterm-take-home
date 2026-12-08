@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Ordinal rubrics. Interpretability: additive log-odds (1.0), readable rules (0.9), per-predictor likelihoods (0.8), case-based reasoning without a global model (0.5), averaged or boosted ensembles that need post-hoc explanation (0.3 and 0.2). Implementation complexity: number of tuned hyperparameters, preprocessing branches and size of the fitted model.}
+\label{tab:q5-rubrics}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrr}
+\toprule
+Model & Interpretability & Implementation complexity \\
+\midrule
+Logistic regression & 1.0 & 0.9 \\
+Naive Bayes & 0.8 & 0.9 \\
+Decision tree & 0.9 & 1.0 \\
+Random forest & 0.3 & 0.7 \\
+Gradient boosting & 0.2 & 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

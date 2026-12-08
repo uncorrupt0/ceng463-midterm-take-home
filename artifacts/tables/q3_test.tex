@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Single evaluation of the finalized Ames regressors on the test set (586 sales). Errors are in USD. The interval is the percentile interval of the test RMSE over 10{,}000 bootstrap resamples of the test sales. The last row fits the Ridge pipeline to the logarithm of the price and back-transforms its predictions.}
+\label{tab:q3-test}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & \shortstack{Validation\\RMSE} & \shortstack{Test\\MAE} & \shortstack{Test\\RMSE} & \shortstack{95\% interval\\of test RMSE} & \shortstack{Test\\R$^2$} \\
+\midrule
+Dummy (mean) & 83,632 & 57,506 & 77,310 & [69,264, 86,592] & -0.000 \\
+Dummy (median) & 86,448 & 55,231 & 79,934 & [70,950, 89,922] & -0.069 \\
+OLS & 25,256 & 17,876 & 35,109 & [22,592, 50,406] & 0.794 \\
+Ridge & 24,489 & 16,537 & 34,157 & [20,846, 49,913] & 0.805 \\
+Lasso & 24,522 & 16,117 & 33,275 & [20,567, 48,259] & 0.815 \\
+Decision tree & 36,817 & 22,142 & 36,554 & [29,357, 44,649] & 0.776 \\
+Random forest & 25,321 & 15,386 & 26,740 & [21,355, 32,287] & 0.880 \\
+Ridge, log target & 22,100 & 16,025 & 62,024 & [18,396, 103,844] & 0.356 \\
+\bottomrule
+\end{tabular}
+\end{table}

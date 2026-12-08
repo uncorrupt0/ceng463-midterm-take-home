@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Finalized candidates, ordered by cross-validated Macro-F1: mean, sample standard deviation, minimum and maximum of the five fold scores (Macro-F1), the cross-validated PR-AUC (mean $\pm$ sample standard deviation) and the Macro-F1 on the validation set at the threshold 0.5. The folds are those used for every search.}
+\label{tab:q5-cv}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Mean & SD & Min & Max & CV PR-AUC & Validation Macro-F1 \\
+\midrule
+Random forest & 0.766 & 0.006 & 0.759 & 0.774 & 0.698 $\pm$ 0.012 & 0.744 \\
+Logistic regression & 0.758 & 0.012 & 0.747 & 0.774 & 0.718 $\pm$ 0.008 & 0.733 \\
+Gradient boosting & 0.753 & 0.016 & 0.733 & 0.772 & 0.713 $\pm$ 0.009 & 0.747 \\
+Decision tree & 0.742 & 0.016 & 0.730 & 0.767 & 0.645 $\pm$ 0.017 & 0.726 \\
+Naive Bayes & 0.732 & 0.011 & 0.716 & 0.744 & 0.656 $\pm$ 0.030 & 0.726 \\
+\bottomrule
+\end{tabular}
+\end{table}

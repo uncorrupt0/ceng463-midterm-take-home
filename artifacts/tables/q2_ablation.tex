@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity of the finalized candidate to the predictor set (same hyperparameters). The full set was fixed before any model was fitted; this comparison does not change it.}
+\label{tab:q2-ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor set & Predictors & CV Macro-F1 & Val. Accuracy & Val. Macro-F1 & Val. PR-AUC \\
+\midrule
+All 32 predictors & 32 & 0.758 $\pm$ 0.012 & 0.771 & 0.733 & 0.702 \\
+Without race, sex and income & 29 & 0.759 $\pm$ 0.011 & 0.771 & 0.734 & 0.702 \\
+Without sps, aps and scoma & 29 & 0.696 $\pm$ 0.014 & 0.720 & 0.691 & 0.583 \\
+\bottomrule
+\end{tabular}
+\end{table}
